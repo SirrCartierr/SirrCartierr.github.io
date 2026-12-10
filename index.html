@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080b">
+  <meta name="description" content="Ammar Syarif bin Azali — Computer Science undergraduate specialising in Software Engineering at Universiti Sains Malaysia. Seeking a 2027 software engineering internship.">
+  <meta property="og:title" content="Ammar Syarif bin Azali | Software Engineering Portfolio">
+  <meta property="og:description" content="From Applied Science to Software Engineering: Ammar Syarif bin Azali is building his next chapter at USM.">
+  <meta property="og:type" content="website">
+  <title>Ammar Syarif bin Azali | Software Engineering Portfolio</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --black: #08080b;
+      --black-soft: #0e0c11;
+      --black-card: #141117;
+      --wine: #6f1d3b;
+      --wine-bright: #a6385a;
+      --wine-dark: #3d0d20;
+      --white: #fffafb;
+      --white-dim: #ded7dc;
+      --muted: #b5aab1;
+      --muted-dark: #756a72;
+      --line: rgba(255, 250, 251, .12);
+      --glass: rgba(255, 250, 251, .055);
+      --glass-strong: rgba(255, 250, 251, .085);
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --max: 1180px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { margin: 0; background: var(--black); color: var(--white); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #d58ba3; outline-offset: 4px; }
+    .shell { width: min(var(--max), calc(100% - 56px)); margin-inline: auto; }
+    #scroll-progress { position: fixed; z-index: 100; top: 0; left: 0; width: 100%; height: 3px; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--wine-dark), var(--wine-bright), #d58ba3); box-shadow: 0 0 16px rgba(166,56,90,.55); pointer-events: none; }
+    .ambient {
+      position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 84% 16%, rgba(111,29,59,.2), transparent 34%),
+        radial-gradient(ellipse at 5% 75%, rgba(61,13,32,.22), transparent 38%),
+        var(--black);
+    }
+    .ambient::after {
+      position: absolute; inset: 0; opacity: .16; content: "";
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 62px 62px; mask-image: linear-gradient(to bottom, black, transparent 75%);
+    }
+    .topbar {
+      position: sticky; z-index: 50; top: 9px;
+      display: flex; min-height: 66px; align-items: center; justify-content: space-between;
+      margin-top: 9px; padding: 0 16px 0 20px;
+      border: 1px solid rgba(255,255,255,.14); border-radius: 18px;
+      background: rgba(17,14,19,.74); box-shadow: 0 12px 38px rgba(0,0,0,.24);
+      backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--white); font-size: 13px; font-weight: 700; letter-spacing: .02em; text-decoration: none; }
+    .brand-icon { display: grid; width: 33px; height: 33px; place-items: center; border: 1px solid rgba(213,139,163,.42); border-radius: 11px; background: rgba(111,29,59,.3); color: #edb2c5; font-family: var(--serif); font-size: 19px; font-style: italic; }
+    .nav { display: flex; align-items: center; gap: 22px; }
+    .nav a { color: rgba(255,250,251,.7); font-size: 12px; font-weight: 560; text-decoration: none; transition: color .2s ease; }
+    .nav a:hover, .nav a.active { color: #efb4c7; }
+    .nav .nav-contact { padding: 10px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; color: var(--white); }
+    .nav .nav-contact:hover { border-color: rgba(213,139,163,.7); background: rgba(111,29,59,.2); }
+
+    .hero { position: relative; display: grid; min-height: min(810px, calc(100svh - 88px)); grid-template-columns: minmax(0,1.05fr) minmax(320px,.95fr); align-items: center; gap: clamp(38px,6vw,86px); padding-block: 76px 94px; }
+    .eyebrow, .section-kicker { margin: 0 0 18px; color: #d58ba3; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+    .eyebrow::before { width: 26px; height: 1px; background: currentColor; content: ""; }
+    .hero-overline { margin: 0 0 14px; color: rgba(255,250,251,.55); font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .hero h1 { max-width: 760px; margin: 0; font-size: clamp(52px,6.6vw,84px); font-weight: 580; letter-spacing: -.08em; line-height: .98; }
+    .hero h1 em { display: inline-block; margin-top: 7px; color: #dc9ab0; font-family: var(--serif); font-weight: 400; letter-spacing: -.07em; }
+    .hero-name { margin: 24px 0 0; color: var(--white); font-size: 19px; font-weight: 680; letter-spacing: -.025em; }
+    .hero-copy { max-width: 630px; margin: 14px 0 0; color: var(--white-dim); font-size: 18px; line-height: 1.85; }
+    .hero-manifesto { max-width: 600px; margin: 18px 0 0; padding-left: 15px; border-left: 2px solid rgba(213,139,163,.55); color: #d3c0c8; font-family: var(--serif); font-size: 16px; font-style: italic; line-height: 1.7; }
+    .availability { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 23px; color: #f2e8ec; font-size: 14px; line-height: 1.65; }
+    .availability-pill { padding: 7px 11px; border: 1px solid rgba(213,139,163,.4); border-radius: 999px; background: rgba(111,29,59,.25); color: #f0b7ca; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 27px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 0 18px; border: 1px solid transparent; border-radius: 999px; font-size: 13px; font-weight: 650; text-decoration: none; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: linear-gradient(135deg, var(--wine-bright), var(--wine)); box-shadow: 0 9px 26px rgba(94,19,46,.28); color: white; }
+    .button-primary:hover { background: linear-gradient(135deg, #bd4b6c, #812448); }
+    .button-glass { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.045); color: white; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .button-glass:hover { border-color: rgba(213,139,163,.68); background: rgba(111,29,59,.18); }
+    .icon { width: 15px; height: 15px; flex: none; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 27px; }
+    .hero-links a { color: var(--muted); font-size: 13px; text-decoration: none; transition: color .2s ease; }
+    .hero-links a:hover { color: #efb4c7; }
+    .hero-links .icon { width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; }
+
+    .hero-story { position: relative; display: grid; min-height: 506px; align-items: center; justify-items: center; }
+    .story-backdrop { position: absolute; inset: 3% 2%; border: 1px solid rgba(255,255,255,.08); border-radius: 46% 54% 53% 47% / 55% 42% 58% 45%; background: radial-gradient(ellipse at 55% 42%,rgba(111,29,59,.24),transparent 65%); box-shadow: inset 0 0 80px rgba(111,29,59,.06); transform: rotate(-9deg); }
+    .story-card { position: relative; z-index: 1; width: min(100%, 438px); overflow: hidden; padding: 29px; border-radius: 26px; transform: rotate(-1.7deg); }
+    .story-card::after { position: absolute; right: -63px; bottom: -95px; width: 205px; height: 205px; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; box-shadow: 0 0 0 25px rgba(255,255,255,.018),0 0 0 50px rgba(255,255,255,.013); content: ""; pointer-events: none; }
+    .story-card-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .story-card-top span:last-child { color: #e0a1b5; }
+    .story-card h2 { position: relative; z-index: 1; margin: 35px 0 9px; font-size: 25px; font-weight: 590; letter-spacing: -.055em; }
+    .story-card-intro { position: relative; z-index: 1; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .story-timeline { position: relative; z-index: 1; display: grid; gap: 0; margin: 25px 0 0 7px; padding-left: 23px; border-left: 1px solid rgba(213,139,163,.38); }
+    .story-step { position: relative; padding: 0 0 19px 0; }
+    .story-step:last-child { padding-bottom: 0; }
+    .story-step::before { position: absolute; top: 4px; left: -28px; width: 9px; height: 9px; border: 2px solid #211017; border-radius: 50%; background: #9f4b67; box-shadow: 0 0 0 1px rgba(213,139,163,.48); content: ""; }
+    .story-step.current::before { background: #e5a9bd; box-shadow: 0 0 0 4px rgba(213,139,163,.12),0 0 16px rgba(213,139,163,.45); }
+    .story-step.next::before { background: var(--wine-dark); box-shadow: 0 0 0 1px rgba(213,139,163,.65); }
+    .story-step span { display: block; margin-bottom: 3px; color: #d99ab0; font-family: var(--mono); font-size: 10px; letter-spacing: .07em; text-transform: uppercase; }
+    .story-step strong { display: block; color: var(--white); font-size: 14px; font-weight: 650; }
+    .story-step small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .story-foot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 23px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .story-foot strong { color: #efb4c7; font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; }
+    .glass-card { border: 1px solid rgba(255,255,255,.16); background: linear-gradient(145deg, rgba(255,255,255,.095), rgba(255,255,255,.035)); box-shadow: 0 28px 80px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.13); backdrop-filter: blur(26px) saturate(145%); -webkit-backdrop-filter: blur(26px) saturate(145%); }
+    .candidate-card { position: relative; z-index: 1; width: min(100%, 365px); padding: 26px; border-radius: 24px; transform: rotate(1deg); }
+    .candidate-top { display: flex; justify-content: space-between; gap: 14px; color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .09em; text-transform: uppercase; }
+    .candidate-top span:last-child { color: #e0a1b5; }
+    .monogram { display: grid; width: 78px; height: 78px; margin-top: 31px; place-items: center; border: 1px solid rgba(213,139,163,.55); border-radius: 23px; background: linear-gradient(145deg, rgba(166,56,90,.72), rgba(61,13,32,.88)); box-shadow: 0 14px 40px rgba(61,13,32,.4); color: white; font-family: var(--serif); font-size: 33px; letter-spacing: -.08em; }
+    .candidate-card h2 { margin: 19px 0 6px; font-size: 21px; font-weight: 650; letter-spacing: -.04em; }
+    .candidate-card > p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .card-rule { height: 1px; margin: 21px 0 15px; background: var(--line); }
+    .candidate-detail { display: flex; justify-content: space-between; gap: 12px; padding-block: 7px; color: var(--muted); font-size: 13px; }
+    .candidate-detail strong { color: var(--white); font-size: 13px; font-weight: 620; text-align: right; }
+    .floating-chip { position: absolute; right: -10px; bottom: 30px; z-index: 2; padding: 13px 16px; border-radius: 14px; color: var(--white-dim); font-size: 13px; }
+    .floating-chip strong { display: block; margin-bottom: 4px; color: #edb3c5; font-size: 12px; font-weight: 650; }
+
+    .section { position: relative; padding-block: 105px; border-top: 1px solid rgba(255,255,255,.045); }
+    .section:nth-of-type(even) { background: linear-gradient(180deg, rgba(255,255,255,.018), rgba(111,29,59,.035)); }
+    .section-header { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 36px; }
+    .section-kicker { margin-bottom: 12px; }
+    h2.section-title { max-width: 710px; margin: 0; color: var(--white); font-size: clamp(35px,4.4vw,56px); font-weight: 590; letter-spacing: -.065em; line-height: 1.07; }
+    .section-intro { max-width: 455px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.8; }
+    .glass-surface { border: 1px solid rgba(255,255,255,.12); border-radius: 21px; background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.025)); box-shadow: 0 18px 56px rgba(0,0,0,.19), inset 0 1px rgba(255,255,255,.085); backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%); }
+
+    .highlights-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+    .highlight-card { min-height: 185px; padding: 25px; }
+    .highlight-number { color: #e4a2b7; font-family: var(--serif); font-size: 49px; letter-spacing: -.08em; line-height: 1; }
+    .highlight-card h3 { margin: 18px 0 8px; font-size: 17px; font-weight: 660; letter-spacing: -.025em; }
+    .highlight-card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+
+    .project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; }
+    .project-card { position: relative; min-height: 365px; overflow: hidden; padding: 27px; }
+    .project-card::before { position: absolute; top: 0; left: 27px; width: 52px; height: 3px; border-radius: 0 0 5px 5px; background: linear-gradient(90deg,var(--wine),#c45d7d); content: ""; }
+    .project-index { display: flex; align-items: center; justify-content: space-between; color: var(--muted-dark); font-family: var(--mono); font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
+    .project-index span:last-child { color: #d58ba3; }
+    .project-card h3 { margin: 28px 0 9px; font-size: 25px; font-weight: 670; letter-spacing: -.05em; }
+    .project-card > p { max-width: 550px; margin: 0; color: var(--white-dim); font-size: 16px; line-height: 1.8; }
+    .project-card ul { display: grid; gap: 7px; margin: 17px 0 0; padding-left: 19px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .project-card li::marker { color: #c65c7c; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .tag { padding: 7px 10px; border: 1px solid rgba(213,139,163,.18); border-radius: 999px; background: rgba(111,29,59,.14); color: #e6b1c1; font-family: var(--mono); font-size: 11px; }
+
+    .skills-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 17px; }
+    .skills-feature { min-height: 100%; padding: 28px; background: linear-gradient(145deg, rgba(111,29,59,.55), rgba(61,13,32,.34)); }
+    .skills-feature h3 { max-width: 350px; margin: 42px 0 13px; font-size: 29px; font-weight: 590; letter-spacing: -.055em; line-height: 1.12; }
+    .skills-feature p { margin: 0; color: rgba(255,250,251,.76); font-size: 16px; line-height: 1.8; }
+    .skill-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .skill-card { padding: 20px; }
+    .skill-card h3 { margin: 0 0 11px; color: #d58ba3; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .075em; text-transform: uppercase; }
+    .skill-card p { margin: 0; color: var(--white-dim); font-size: 15px; line-height: 1.8; }
+
+    .experience-list { position: relative; display: grid; gap: 15px; }
+    .experience-list::before { position: absolute; top: 15px; bottom: 15px; left: 181px; width: 1px; background: linear-gradient(var(--wine-bright),rgba(166,56,90,.12)); content: ""; }
+    .experience-card { position: relative; display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 48px; padding: 24px 26px; }
+    .experience-card::before { position: absolute; top: 32px; left: 175px; width: 13px; height: 13px; border: 3px solid var(--black); border-radius: 50%; background: #cd7390; box-shadow: 0 0 0 1px #a6385a, 0 0 14px rgba(166,56,90,.45); content: ""; }
+    .experience-date { color: #e0a1b5; font-family: var(--mono); font-size: 12px; line-height: 1.7; }
+    .experience-role { display: inline-block; margin-top: 7px; color: var(--muted); font-size: 13px; }
+    .experience-card h3 { margin: 0 0 5px; font-size: 19px; font-weight: 670; letter-spacing: -.03em; }
+    .experience-org { margin: 0 0 12px; color: #d4a1b0; font-size: 14px; font-weight: 560; line-height: 1.65; }
+    .experience-card ul { display: grid; gap: 6px; margin: 0; padding-left: 19px; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .experience-card li::marker { color: #c65c7c; }
+
+    .education-list { display: grid; gap: 13px; }
+    .education-card { display: grid; grid-template-columns: 145px minmax(0,1fr); align-items: start; gap: 24px; padding: 22px 24px; }
+    .education-date { padding-top: 3px; color: #e0a1b5; font-family: var(--mono); font-size: 13px; letter-spacing: .035em; }
+    .education-card h3 { margin: 0 0 5px; font-size: 18px; font-weight: 650; letter-spacing: -.025em; line-height: 1.5; }
+    .education-card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .coursework { margin-top: 14px; padding: 20px 22px; }
+    .coursework strong { display: block; margin-bottom: 7px; color: #d58ba3; font-size: 13px; font-weight: 650; }
+    .coursework p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+
+    .credential-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+    .credential { display: flex; min-height: 175px; flex-direction: column; align-items: flex-start; padding: 21px; text-decoration: none; transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+    .credential:hover { transform: translateY(-4px); border-color: rgba(213,139,163,.4); background: rgba(111,29,59,.1); }
+    .credential-type { color: #d58ba3; font-family: var(--mono); font-size: 11px; letter-spacing: .075em; text-transform: uppercase; }
+    .credential strong { margin-top: 17px; font-size: 16px; font-weight: 650; line-height: 1.55; }
+    .credential span:last-child { margin-top: auto; padding-top: 14px; color: var(--muted); font-size: 13px; }
+
+    .language-list { display: flex; flex-wrap: wrap; gap: 11px; }
+    .language-pill { display: inline-flex; align-items: center; gap: 10px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--glass); color: var(--white-dim); font-size: 15px; }
+    .language-pill strong { color: #e4a2b7; font-size: 14px; font-weight: 650; }
+
+    .contact-section { position: relative; overflow: hidden; padding-block: 89px; border-top: 1px solid rgba(255,255,255,.08); background: radial-gradient(ellipse at 80% 15%,rgba(111,29,59,.42),transparent 34%), linear-gradient(120deg,#100a0e,#1a0a11 62%,#100a0e); }
+    .contact-section::after { position: absolute; right: -110px; bottom: -235px; width: 460px; height: 460px; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; box-shadow: 0 0 0 48px rgba(255,255,255,.014),0 0 0 96px rgba(255,255,255,.01); content: ""; }
+    .contact-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .contact-inner h2 { max-width: 640px; margin: 0; font-size: clamp(34px,5vw,58px); font-weight: 590; letter-spacing: -.065em; line-height: 1.06; }
+    .contact-inner p { margin: 15px 0 0; color: var(--muted); font-size: 17px; line-height: 1.8; }
+    .contact-actions { display: grid; gap: 10px; min-width: 250px; }
+    .contact-actions .button { min-height: 49px; }
+    footer { padding-block: 21px; border-top: 1px solid rgba(255,255,255,.07); background: #060609; color: var(--muted-dark); font-family: var(--mono); font-size: 11px; letter-spacing: .025em; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .footer-inner a { color: var(--white-dim); text-decoration: none; }
+    .footer-inner a:hover { color: #e4a2b7; }
+
+    .js [data-reveal] { opacity: 0; transform: translateY(30px); filter: blur(5px); transition: opacity .68s ease, transform .68s cubic-bezier(.2,.7,.2,1), filter .68s ease; transition-delay: var(--reveal-delay, 0ms); will-change: opacity, transform, filter; }
+    .js [data-reveal].in-view { opacity: 1; transform: translateY(0); filter: blur(0); }
+    .reveal-grid > [data-reveal]:nth-child(2) { --reveal-delay: 90ms; }
+    .reveal-grid > [data-reveal]:nth-child(3) { --reveal-delay: 180ms; }
+    .reveal-grid > [data-reveal]:nth-child(4) { --reveal-delay: 90ms; }
+    .reveal-grid > [data-reveal]:nth-child(5) { --reveal-delay: 180ms; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js [data-reveal], .js [data-reveal].in-view { opacity: 1; transform: none; filter: none; transition: none; will-change: auto; }
+      .button, .credential, .nav a { transition: none; }
+    }
+    @media (max-width: 900px) {
+      .hero { min-height: 710px; grid-template-columns: minmax(0,1fr) minmax(280px,.88fr); gap: 24px; }
+      .hero-story { min-height: 450px; }
+      .story-card { padding: 24px; }
+      .skills-layout { grid-template-columns: 1fr; }
+      .skills-feature h3 { max-width: 520px; margin-top: 23px; }
+      .experience-list::before { left: 158px; }
+      .experience-card { grid-template-columns: 130px minmax(0,1fr); gap: 45px; }
+      .experience-card::before { left: 152px; }
+    }
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 36px,var(--max)); }
+      .topbar { top: 6px; min-height: 61px; margin-top: 6px; padding-inline: 12px; border-radius: 15px; }
+      .brand { gap: 8px; font-size: 11px; }
+      .brand-icon { width: 30px; height: 30px; }
+      .nav { gap: 11px; }
+      .nav a:not(.nav-contact) { display: none; }
+      .nav .nav-contact { padding: 9px 12px; font-size: 11px; }
+      .hero { display: flex; min-height: auto; flex-direction: column; align-items: stretch; gap: 4px; padding-block: 75px 54px; }
+      .hero h1 { font-size: clamp(49px,12.4vw,72px); }
+      .hero-name { margin-top: 22px; font-size: 18px; }
+      .hero-copy { font-size: 17px; line-height: 1.8; }
+      .hero-manifesto { font-size: 16px; }
+      .availability { align-items: flex-start; flex-direction: column; font-size: 14px; }
+      .hero-links { gap: 14px; }
+      .hero-links a { font-size: 12px; }
+      .hero-story { min-height: auto; margin-top: 36px; padding: 12px 0; }
+      .story-card { width: min(94%,438px); padding: 23px; }
+      .story-card h2 { margin-top: 27px; }
+      .section { padding-block: 77px; }
+      .section-header { display: block; margin-bottom: 27px; }
+      .section-intro { margin-top: 14px; font-size: 16px; }
+      .highlights-grid, .project-grid, .skill-grid, .credential-grid { grid-template-columns: 1fr; }
+      .highlight-card { min-height: 160px; }
+      .project-card { min-height: auto; padding: 23px; }
+      .project-card > p, .project-card ul { font-size: 16px; }
+      .skill-card p { font-size: 16px; }
+      .experience-list { gap: 12px; }
+      .experience-list::before, .experience-card::before { display: none; }
+      .experience-card { grid-template-columns: 1fr; gap: 8px; padding: 21px; }
+      .experience-card ul { font-size: 15px; }
+      .education-card { grid-template-columns: 1fr; gap: 8px; padding: 20px; }
+      .education-card h3 { font-size: 17px; }
+      .coursework { padding: 18px; }
+      .coursework p { font-size: 15px; }
+      .contact-inner { align-items: flex-start; flex-direction: column; }
+      .contact-inner p { font-size: 16px; }
+      .contact-actions { width: 100%; min-width: 0; }
+      .contact-actions .button { justify-content: flex-start; padding-inline: 16px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .js [data-reveal] { transform: translateY(22px); }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="shell topbar">
+    <a class="brand" href="#top" aria-label="Ammar Syarif bin Azali portfolio home"><span class="brand-icon" aria-hidden="true">A</span><span>AMMAR SYARIF BIN AZALI</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a>
+      <a class="nav-contact" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div data-reveal>
+        <p class="eyebrow">A path still becoming · 2020—2027</p>
+        <p class="hero-overline">Field notes from the beginning</p>
+        <h1 id="hero-title">I took the long way.<br><em>It brought me to software.</em></h1>
+        <p class="hero-name">Ammar Syarif bin Azali</p>
+        <p class="hero-copy">My studies began with a Diploma in Applied Science. Today, I’m pursuing Computer Science (Software Engineering) at USM and building practical projects with a team. Different disciplines, same reason to keep going: there is always something new to understand—and something useful to make.</p>
+        <p class="hero-manifesto">Still early in the story. Already moving forward.</p>
+        <div class="availability"><span class="availability-pill">Seeking internship</span><span>Software Engineering · Kuala Lumpur · 15 February–1 August 2027</span></div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Read the work <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="button button-glass" href="mailto:ammarazali26@gmail.com">Write to me</a>
+        </div>
+        <div class="hero-links" aria-label="Contact and profiles">
+          <a href="tel:+601139372421"><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.4 2.5h2l1 2.7-1.3 1a10.3 10.3 0 0 0 3.7 3.7l1-1.3 2.7 1v2c0 .6-.5 1.1-1.1 1.1A10.8 10.8 0 0 1 3.3 3.6c0-.6.5-1.1 1.1-1.1Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>+60 11-3937 2421</a>
+          <a href="https://www.linkedin.com/in/ammar-syarif-azali-85a811400/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/SirrCartierr" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="hero-story" data-reveal>
+        <div class="story-backdrop" aria-hidden="true"></div>
+        <article class="story-card glass-card">
+          <div class="story-card-top"><span>The route so far</span><span>Chapter 01</span></div>
+          <h2>A map, not a straight line.</h2>
+          <p class="story-card-intro">Every stop gave me another way to see a problem. This is where the next step begins.</p>
+          <div class="story-timeline">
+            <div class="story-step"><span>2020 · First chapter</span><strong>SPM</strong><small>Sekolah Menengah Sains Alam Shah</small></div>
+            <div class="story-step"><span>2021—2023 · A different lens</span><strong>Diploma in Applied Science</strong><small>UiTM Tapah, Perak</small></div>
+            <div class="story-step current"><span>2024—2028 · In progress</span><strong>Computer Science · Software Engineering</strong><small>Universiti Sains Malaysia, Penang</small></div>
+            <div class="story-step next"><span>Next · Seeking</span><strong>Software Engineering Internship</strong><small>Kuala Lumpur · 15 Feb–1 Aug 2027</small></div>
+          </div>
+          <div class="story-foot"><span>Not the final chapter</span><strong>To be continued ↗</strong></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="highlights" aria-labelledby="highlights-title">
+      <div class="shell">
+        <div class="section-header" data-reveal><div><p class="section-kicker">01 / Highlights</p><h2 class="section-title" id="highlights-title">Experience that carries across teams.</h2></div><p class="section-intro">A mix of software projects, project coordination, and practical operations experience.</p></div>
+        <div class="highlights-grid reveal-grid">
+          <article class="highlight-card glass-surface" data-reveal><span class="highlight-number">15</span><h3>People coordinated</h3><p>Assigned work and tracked progress for a 15-person team on a public park improvement project.</p></article>
+          <article class="highlight-card glass-surface" data-reveal><span class="highlight-number">02</span><h3>Team software projects</h3><p>Contributed to a movie catalogue prototype and an IoT services website in 2025.</p></article>
+          <article class="highlight-card glass-surface" data-reveal><span class="highlight-number">03</span><h3>Verified learning badges</h3><p>Completed Claude Academy programs in AI fluency, AI capabilities, and Claude 101.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="shell">
+        <div class="section-header" data-reveal><div><p class="section-kicker">02 / Technical projects</p><h2 class="section-title" id="projects-title">Built with a team.</h2></div><p class="section-intro">Course and team projects where I contributed features, pages, and implementation work.</p></div>
+        <div class="project-grid reveal-grid">
+          <article class="project-card glass-surface" data-reveal>
+            <div class="project-index"><span>Team project · 2025</span><span>Project 01</span></div>
+            <h3>Buy&amp;Watch</h3>
+            <p>A movie catalogue prototype designed to help users discover and browse local films.</p>
+            <ul><li>Implemented adding and removing movie listings.</li><li>Built editing for descriptions and filtering by genre.</li><li>Worked with the team on the application stack and version control.</li></ul>
+            <div class="tag-row"><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">GitHub</span></div>
+          </article>
+          <article class="project-card glass-surface" data-reveal>
+            <div class="project-index"><span>IoT services website · 2025</span><span>Project 02</span></div>
+            <h3>Perseus Industries</h3>
+            <p>A website introducing and promoting Internet of Things services.</p>
+            <ul><li>Contributed to the homepage as part of a team.</li><li>Used Netlify to deploy the website.</li><li>Worked with JavaScript, React, and Node.js.</li></ul>
+            <div class="tag-row"><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Netlify</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="shell">
+        <div class="section-header" data-reveal><div><p class="section-kicker">03 / Technical toolkit</p><h2 class="section-title" id="skills-title">Tools I’m learning and using.</h2></div><p class="section-intro">A current snapshot of my coursework and project toolkit.</p></div>
+        <div class="skills-layout">
+          <aside class="skills-feature glass-surface" data-reveal><p class="section-kicker">AI fluency</p><h3>Curious about how AI can help people build.</h3><p>Prompt design, plus an understanding of AI capabilities and limitations.</p></aside>
+          <div class="skill-grid reveal-grid">
+            <article class="skill-card glass-surface" data-reveal><h3>Programming</h3><p>C · C++ · Java · JavaScript · Python</p></article>
+            <article class="skill-card glass-surface" data-reveal><h3>Frameworks &amp; runtime</h3><p>React · Node.js</p></article>
+            <article class="skill-card glass-surface" data-reveal><h3>Databases</h3><p>MySQL · PostgreSQL · Oracle</p></article>
+            <article class="skill-card glass-surface" data-reveal><h3>Development &amp; version control</h3><p>Visual Studio Code · Xcode · Git · GitHub · Netlify</p></article>
+            <article class="skill-card glass-surface" data-reveal><h3>AI development tools</h3><p>ChatGPT Codex · Claude Code</p></article>
+            <article class="skill-card glass-surface" data-reveal><h3>Productivity</h3><p>Microsoft Office</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="shell">
+        <div class="section-header" data-reveal><div><p class="section-kicker">04 / Project &amp; work experience</p><h2 class="section-title" id="experience-title">Planning, progress, follow-through.</h2></div><p class="section-intro">Experience coordinating project work and keeping day-to-day operations moving.</p></div>
+        <div class="experience-list">
+          <article class="experience-card glass-surface" data-reveal>
+            <div><div class="experience-date">Sep 2025–Jan 2026</div><span class="experience-role">Project management</span></div>
+            <div><h3>Project Manager</h3><p class="experience-org">Nujum Enterprise · Public park landscape improvement project, Lorong Haji Ahmad Jamil 10</p><ul><li>Assigned work and tracked progress for a 15-person team.</li><li>Updated relevant parties and helped deliver the project to their satisfaction with the outcome, timeline, and cost.</li></ul></div>
+          </article>
+          <article class="experience-card glass-surface" data-reveal>
+            <div><div class="experience-date">Jun–Aug 2024</div><span class="experience-role">Part-time</span></div>
+            <div><h3>Site Supervisor</h3><p class="experience-org">Residential development · Landscaping and exterior works</p><ul><li>Monitored landscaping and exterior work, including walkways and a gazebo, to help keep progress on schedule.</li><li>Tracked completed and outstanding work and shared progress updates.</li></ul></div>
+          </article>
+          <article class="experience-card glass-surface" data-reveal>
+            <div><div class="experience-date">2022–2024</div><span class="experience-role">Part-time</span></div>
+            <div><h3>Administrative Staff</h3><p class="experience-org">Panji Tulin Enterprise</p><ul><li>Prepared and processed documents for task approvals.</li><li>Completed documentation promptly to help reduce delays and costs.</li></ul></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="shell">
+        <div class="section-header" data-reveal><div><p class="section-kicker">05 / Education</p><h2 class="section-title" id="education-title">Learning the foundations.</h2></div><p class="section-intro">Computer Science and Applied Science studies, with a focus on Software Engineering.</p></div>
+        <div class="education-list">
+          <article class="education-card glass-surface" data-reveal><div class="education-date">2024–2028 expected</div><div><h3>Bachelor of Computer Science (Honours) (Software Engineering)</h3><p>Universiti Sains Malaysia (USM) · Penang</p></div></article>
+          <article class="education-card glass-surface" data-reveal><div class="education-date">2021–2023</div><div><h3>Diploma in Applied Science</h3><p>Universiti Teknologi MARA (UiTM) · Tapah, Perak</p></div></article>
+          <article class="education-card glass-surface" data-reveal><div class="education-date">2020</div><div><h3>SPM</h3><p>Sekolah Menengah Sains Alam Shah</p></div></article>
+        </div>
+        <div class="coursework glass-surface" data-reveal><strong>Relevant coursework</strong><p>Programming · Data Structures · Database Organisation and Design · Software Engineering Foundations · Software Development · Algorithms</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="certifications" aria-labelledby="certifications-title">
+      <div class="shell">
+        <div class="section-header" data-reveal><div><p class="section-kicker">06 / Professional development</p><h2 class="section-title" id="certifications-title">Learning beyond coursework.</h2></div><p class="section-intro">Claude Academy completion badges earned on 10 December 2026. Select a badge to verify it.</p></div>
+        <div class="credential-grid reveal-grid">
+          <a class="credential glass-surface" data-reveal href="https://academy.claude.com/verify/441af4751c65cdb92d5b2e07d7b1386d" target="_blank" rel="noopener noreferrer"><span class="credential-type">Claude Academy · Verified</span><strong>AI Capabilities and Limitations</strong><span>Completed 10 December 2026 ↗</span></a>
+          <a class="credential glass-surface" data-reveal href="https://academy.claude.com/verify/283c2439aefc4c7f0c37d6093b0ae80e" target="_blank" rel="noopener noreferrer"><span class="credential-type">Claude Academy · Verified</span><strong>AI Fluency: Framework and Foundations</strong><span>Completed 10 December 2026 ↗</span></a>
+          <a class="credential glass-surface" data-reveal href="https://academy.claude.com/verify/793045d6b5024331d3a325b0701739b4" target="_blank" rel="noopener noreferrer"><span class="credential-type">Claude Academy · Verified</span><strong>Claude 101</strong><span>Completed 10 December 2026 ↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="languages" aria-labelledby="languages-title">
+      <div class="shell">
+        <div class="section-header" data-reveal><div><p class="section-kicker">07 / Languages</p><h2 class="section-title" id="languages-title">Communication.</h2></div></div>
+        <div class="language-list reveal-grid">
+          <div class="language-pill glass-surface" data-reveal>English <strong>Fluent</strong></div>
+          <div class="language-pill glass-surface" data-reveal>Malay <strong>Fluent</strong></div>
+          <div class="language-pill glass-surface" data-reveal>Mandarin <strong>Beginner</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-inner">
+        <div data-reveal><p class="section-kicker">Let’s connect</p><h2 id="contact-title">Let’s talk about the 2027 internship.</h2><p>Based in Shah Alam, Selangor · Seeking Software Engineering Internship opportunities in Kuala Lumpur.</p></div>
+        <div class="contact-actions" data-reveal>
+          <a class="button button-primary" href="mailto:ammarazali26@gmail.com">ammarazali26@gmail.com</a>
+          <a class="button button-glass" href="tel:+601139372421">+60 11-3937 2421</a>
+          <a class="button button-glass" href="https://www.linkedin.com/in/ammar-syarif-azali-85a811400/" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="shell footer-inner"><span>© <span id="year">2026</span> Ammar Syarif bin Azali</span><span><a href="https://github.com/SirrCartierr" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ammar-syarif-azali-85a811400/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></div></footer>
+
+  <script>
+    const revealItems = document.querySelectorAll("[data-reveal]");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      revealItems.forEach(item => item.classList.add("in-view"));
+    } else {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+          } else {
+            entry.target.classList.remove("in-view");
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
+      revealItems.forEach(item => revealObserver.observe(item));
+    }
+
+    const progress = document.getElementById("scroll-progress");
+    let progressPending = false;
+    function updateScrollProgress() {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const amount = total > 0 ? window.scrollY / total : 0;
+      progress.style.transform = "scaleX(" + amount + ")";
+      progressPending = false;
+    }
+    window.addEventListener("scroll", () => {
+      if (!progressPending) {
+        window.requestAnimationFrame(updateScrollProgress);
+        progressPending = true;
+      }
+    }, { passive: true });
+    updateScrollProgress();
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
