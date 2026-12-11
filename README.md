@@ -1,6 +1,7 @@
 # Ammar Syarif bin Azali portfolio
 
 [🌐 View the live portfolio](https://sirrCartierr.github.io/)
+
 `index.html` is a responsive, single-file portfolio site with a black, wine red, and dark red palette. Its story-led landing page traces the path from Applied Science to Software Engineering and a 2027 internship. The site uses translucent glass panels, larger body copy, and scroll reveals that replay as sections re-enter view. It includes contact links, projects, skills, education, experience, certifications, and languages. No build step, package install, API token, or external script is required.
 
 ## Publish with GitHub Pages
