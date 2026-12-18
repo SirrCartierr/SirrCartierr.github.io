@@ -15,7 +15,6 @@
   var sceneCount = document.getElementById("scene-count");
   var activeScene = 0;
   var scrollPending = false;
-  var canvasRenderer;
 
   if (menu && nav) {
     menu.addEventListener("click", function () {
@@ -105,7 +104,7 @@
         showcase.style.setProperty("--scene-ry", (tilt * -9) + "deg");
       }
     }
-    if (canvasRenderer) canvasRenderer.setScroll();
+    if (!paused || !renderer) depth = Math.max(0,window.scrollY / Math.max(1,window.innerHeight));
   }
   function scheduleScroll() {
     if (!scrollPending) {
@@ -130,216 +129,167 @@
     root.classList.add("enhanced");
   }
 
-  function createGlassObject() {
-    var canvas = document.getElementById("glass-object");
-    var stage = canvas && canvas.closest(".hero-stage");
-    if (!canvas || !stage) return null;
-    var gl;
-    try {
-      gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: false });
-    } catch (error) { return null; }
-    if (!gl) return null;
+  // Full-screen shader. Each fold has its own moving centre, width and rim light.
+  // The scroll position changes the lighting without ever controlling scroll speed.
+  var ambient = document.querySelector(".ambient");
+  var toggle = document.querySelector(".motion-toggle");
+  var canvas = document.getElementById("flow");
+  var paused = motion.matches;
+  var renderer;
+  var frameId = 0;
+  var elapsed = 0;
+  var lastTime = 0;
+  var depth = 0;
+  var screenSize = window.matchMedia("(max-width: 700px)");
 
-    var vertexSource = [
-      "attribute vec3 aPosition;",
-      "attribute vec3 aNormal;",
-      "uniform vec3 uAngle;",
-      "uniform float uAspect;",
-      "varying vec3 vNormal;",
-      "varying vec3 vPosition;",
-      "void main() {",
-      " float cx=cos(uAngle.x), sx=sin(uAngle.x);",
-      " float cy=cos(uAngle.y), sy=sin(uAngle.y);",
-      " float cz=cos(uAngle.z), sz=sin(uAngle.z);",
-      " mat3 rx=mat3(1.,0.,0., 0.,cx,sx, 0.,-sx,cx);",
-      " mat3 ry=mat3(cy,0.,-sy, 0.,1.,0., sy,0.,cy);",
-      " mat3 rz=mat3(cz,sz,0., -sz,cz,0., 0.,0.,1.);",
-      " mat3 rotation=rz*ry*rx;",
-      " vec3 p=rotation*aPosition;",
-      " vNormal=normalize(rotation*aNormal);",
-      " vPosition=p+vec3(0.,0.,-4.7);",
-      " float z=vPosition.z;",
-      " gl_Position=vec4(p.x*2.55/uAspect,p.y*2.55,-1.0202*z-.20202,-z);",
-      "}"
-    ].join("\n");
-    var fragmentSource = [
-      "precision highp float;",
-      "varying vec3 vNormal;",
-      "varying vec3 vPosition;",
-      "void main() {",
-      " vec3 n=normalize(vNormal);",
-      " vec3 v=normalize(-vPosition);",
-      " vec3 r=reflect(-v,n);",
-      " float facing=max(dot(n,v),0.);",
-      " float fres=pow(1.-facing,2.7);",
-      " float d=(r.y+.32*r.x-.19)*7.5;",
-      " float d2=(r.x-.68)*13.;",
-      " float band=exp(-d*d);",
-      " float band2=exp(-d2*d2)*smoothstep(-.8,.5,r.y);",
-      " float spec=pow(max(dot(n,normalize(vec3(-.47,.72,1.))),0.),75.);",
-      " float soft=pow(max(dot(n,normalize(vec3(.6,-.4,1.))),0.),12.);",
-      " float wash=smoothstep(-.8,.8,r.y);",
-      " vec3 col=mix(vec3(.16,.022,.065),vec3(.58,.16,.29),wash);",
-      " col+=vec3(.90,.65,.76)*band*.88;",
-      " col+=vec3(.84,.49,.65)*band2*.55;",
-      " col+=vec3(1.,.88,.93)*spec*1.25;",
-      " col+=vec3(.20,.055,.12)*soft;",
-      " col=mix(col,vec3(.98,.67,.80),fres*.42);",
-      " float alpha=clamp(.68+fres*.25+band*.15+spec*.22,.62,.99);",
-      " gl_FragColor=vec4(min(col,vec3(1.)),alpha);",
-      "}"
-    ].join("\n");
-    function shader(type, source) {
-      var s = gl.createShader(type);
-      gl.shaderSource(s, source);
-      gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-        gl.deleteShader(s);
-        throw new Error("Shader unavailable");
-      }
-      return s;
-    }
-    var program;
-    try {
-      program = gl.createProgram();
-      gl.attachShader(program, shader(gl.VERTEX_SHADER, vertexSource));
-      gl.attachShader(program, shader(gl.FRAGMENT_SHADER, fragmentSource));
-      gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-    } catch (error) { return null; }
-
-    function cross(a, b) {
-      return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
-    }
-    function unit(a) {
-      var length = Math.hypot(a[0], a[1], a[2]) || 1;
-      return [a[0]/length, a[1]/length, a[2]/length];
-    }
-    function centre(t) {
-      var r = .79 + .29 * Math.cos(3*t);
-      return [r*Math.cos(2*t), r*Math.sin(2*t), .31*Math.sin(3*t)];
-    }
-    var positions = [], normals = [], indices = [];
-    var rings = 280, sides = 40, tau = Math.PI * 2;
-    for (var i=0; i<rings; i++) {
-      var t = tau*i/rings;
-      var c = centre(t), before = centre(t-.0001), after = centre(t+.0001);
-      var tangent = unit([after[0]-before[0],after[1]-before[1],after[2]-before[2]]);
-      var b = unit(cross(tangent,[0,0,1]));
-      var n = unit(cross(tangent,b));
-      var radius = .185 + .025 * Math.cos(3*t);
-      for (var j=0; j<sides; j++) {
-        var a = tau*j/sides, ca = Math.cos(a), sa = Math.sin(a);
-        var normal = [ca*b[0]+sa*n[0],ca*b[1]+sa*n[1],ca*b[2]+sa*n[2]];
-        positions.push(c[0]+radius*normal[0],c[1]+radius*normal[1],c[2]+radius*normal[2]);
-        normals.push(normal[0],normal[1],normal[2]);
-        var here = i*sides+j, nextSide = i*sides+(j+1)%sides;
-        var nextRing = ((i+1)%rings)*sides+j, diagonal = ((i+1)%rings)*sides+(j+1)%sides;
-        indices.push(here,nextSide,nextRing,nextSide,diagonal,nextRing);
-      }
-    }
-    gl.useProgram(program);
-    function attribute(name, data) {
-      var buffer = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
-      var location = gl.getAttribLocation(program,name);
-      gl.enableVertexAttribArray(location);
-      gl.vertexAttribPointer(location,3,gl.FLOAT,false,0,0);
-    }
-    attribute("aPosition",positions);
-    attribute("aNormal",normals);
-    var indexBuffer = gl.createBuffer();
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
-    var angleLocation = gl.getUniformLocation(program,"uAngle");
-    var aspectLocation = gl.getUniformLocation(program,"uAspect");
-    gl.enable(gl.DEPTH_TEST);
-    gl.enable(gl.CULL_FACE);
-    gl.cullFace(gl.BACK);
-    gl.enable(gl.BLEND);
-    gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(0,0,0,0);
-
-    var frame = 0, visible = true, scroll = 0, pointerX = 0, pointerY = 0, tiltX = 0, tiltY = 0;
-    var lastDraw = 0, aspect = 1;
-    function draw(time) {
-      frame = 0;
-      var reduced = motion.matches;
-      tiltX += (pointerX-tiltX)*.08;
-      tiltY += (pointerY-tiltY)*.08;
-      if (time-lastDraw >= 25 || reduced) {
-        var drift = reduced ? 0 : Math.sin(time*.00035)*.065;
-        gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-        gl.uniform3f(angleLocation,.36+scroll*.82+tiltY*.13,-.48+scroll*1.45+tiltX*.16,-.26+scroll*.65+drift);
-        gl.uniform1f(aspectLocation,aspect);
-        gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
-        lastDraw = time;
-        stage.classList.add("has-webgl");
-      }
-      if (visible && !document.hidden && !reduced) request();
-    }
-    function request() {
-      if (!frame) frame = window.requestAnimationFrame(draw);
-    }
-    function resize() {
-      var width = canvas.clientWidth, height = canvas.clientHeight;
-      if (!width || !height) return;
-      var ratio = Math.min(window.devicePixelRatio || 1,1.6);
-      canvas.width = Math.round(width*ratio);
-      canvas.height = Math.round(height*ratio);
-      aspect = width/height;
-      gl.viewport(0,0,canvas.width,canvas.height);
-      request();
-    }
-    function setScroll() {
-      var rect = stage.getBoundingClientRect();
-      scroll = motion.matches ? 0 : Math.max(0,Math.min(1,-rect.top/Math.max(1,rect.height)));
-      stage.style.setProperty("--fallback-turn", (scroll*38) + "deg");
-      request();
-    }
-    stage.addEventListener("pointermove",function (event) {
-      if (motion.matches) return;
-      var rect = stage.getBoundingClientRect();
-      pointerX = (event.clientX-rect.left)/rect.width*2-1;
-      pointerY = (event.clientY-rect.top)/rect.height*2-1;
-      request();
-    },{passive:true});
-    stage.addEventListener("pointerleave",function () { pointerX=0; pointerY=0; request(); });
-    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
-    else window.addEventListener("resize",resize,{passive:true});
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (items) {
-        visible = items[0].isIntersecting;
-        if (visible) request();
-      }).observe(stage);
-    }
-    document.addEventListener("visibilitychange",function () { if (!document.hidden) request(); });
-    if (motion.addEventListener) motion.addEventListener("change",request);
-    canvas.addEventListener("webglcontextlost",function (event) {
-      event.preventDefault();
-      stage.classList.remove("has-webgl");
-      visible = false;
+  function createFlow() {
+    var gl = canvas.getContext("webgl", {
+      alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power"
     });
+    if (!gl) return null;
+    var vertex = `
+      attribute vec2 position;
+      varying vec2 uv;
+      void main(){
+        uv = position * .5 + .5;
+        gl_Position = vec4(position,0.,1.);
+      }`;
+    var fragment = `
+      precision highp float;
+      varying vec2 uv;
+      uniform float clock;
+      uniform float depth;
+      uniform float compact;
+      uniform float pixel;
+      float bell(float a) { return exp(-a*a); }
+      float fold(float d, float spread, float phase) {
+        // Bright lip, a softly shaded interior and very fine low-contrast fibres.
+        float z = d/spread;
+        float shade = smoothstep(-.035,.035,z) * exp(-2.9*abs(z));
+        float gleam = bell(d/(.0017+pixel))*.31 + bell(d/.009)*.19;
+        float fibres = .91 + .05*sin(z*120.+phase) + .04*sin(z*216.-phase);
+        return shade*fibres + gleam + .15*bell(z*.9);
+      }
+      void main(){
+        float t = clock*.26;
+        float x = uv.x;
+        float y = 1.-uv.y;
+        float intro = 1.-smoothstep(0.,.94, depth);
+        float a = sin(t*.82);
+        float b = cos(t*1.17);
+        // Bias the light towards the portrait on both wide and narrow screens.
+        float sx = mix(x, .48 + .53*x, compact);
+        float sy = mix(y, 1.52*y+.035, compact);
+        sy += .045 * sin(depth*1.18);
+        float s = sx + .038*sin(4.*sy+t*.62) + .031*b;
+        float bend = .96-.79*s + .14*sin(7.1*s+1.35+.58*a) + .05*sin(12.*s-t);
+        float crest = 1.19-.97*s + .118*sin(6.9*s+1.55+.7*cos(t*.7)) + .08*b;
+        float low = .955-.25*s + .148*sin(7.75*s+.76+.75*sin(t*1.23)) - .06*a;
+        float back = .055+.43*s + .18*sin(6.3*s+2.3+t*.58);
+        float light = .29*fold(back-sy,.26,t);
+        light += .86*fold(sy-bend,.14+.15*(.5+.5*sin(8.*s+t)),t*2.);
+        light += .52*fold(crest-sy,.145+.073*cos(9.*s+t*.62),-t);
+        light += .34*fold(sy-low,.22+.1*sin(6.*s+t),t*.65);
+        float wash = bell((sx-.76-.07*a)*4.05)*bell((sy-.46+.08*b)*2.5);
+        float edge = smoothstep(.32,.79,sx);
+        float dim = .045 + .86*edge + .33*(1.-smoothstep(.0,.22,x));
+        float base = .25*wash+.035*edge;
+        float v = (base + .51*light*dim) * (1.-.91*smoothstep(.72,1.02,sy));
+        v *= mix(.33,1.,intro);
+        // Keep the contrast of body copy steady while the folds pass behind it.
+        vec3 rgb = vec3(.024,.021,.022) + vec3(v, .026*v+.083*v*v, .019*v+.04*v*v);
+        rgb += .012*(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5);
+        gl_FragColor = vec4(rgb,1.);
+      }`;
+    function compile(type, source) {
+      var shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+      return shader;
+    }
+    var program = gl.createProgram();
+    gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));
+    gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return null;
+    gl.useProgram(program);
+    var buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 3,-1, -1,3]),gl.STATIC_DRAW);
+    var position = gl.getAttribLocation(program,"position");
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
+    var timeLoc = gl.getUniformLocation(program,"clock");
+    var depthLoc = gl.getUniformLocation(program,"depth");
+    var compactLoc = gl.getUniformLocation(program,"compact");
+    var pixelLoc = gl.getUniformLocation(program,"pixel");
+    function resize() {
+      var w = Math.max(1,canvas.clientWidth), h = Math.max(1,canvas.clientHeight);
+      // Bound the fragment workload on retina screens.
+      var scale = Math.min(window.devicePixelRatio || 1,1.5,Math.sqrt(1320000/(w*h)));
+      var width = Math.round(w*scale), height = Math.round(h*scale);
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      gl.viewport(0,0,width,height);
+      gl.uniform1f(compactLoc,screenSize.matches ? 1 : 0);
+      gl.uniform1f(pixelLoc,1/height);
+    }
+    function draw() {
+      gl.uniform1f(timeLoc,elapsed);
+      gl.uniform1f(depthLoc,depth);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    }
     resize();
-    setScroll();
-    return { setScroll: setScroll };
+    return { draw: draw, resize: resize };
   }
-
-  try { canvasRenderer = createGlassObject(); } catch (error) { canvasRenderer = null; }
-  if (!canvasRenderer) {
-    var fallbackStage = document.querySelector(".hero-stage");
-    if (fallbackStage && !motion.matches) {
-      canvasRenderer = {
-        setScroll: function () {
-          var rect = fallbackStage.getBoundingClientRect();
-          var amount = Math.max(0,Math.min(1,-rect.top/Math.max(1,rect.height)));
-          fallbackStage.style.setProperty("--fallback-turn",(amount*38)+"deg");
-        }
-      };
+  function animate(time) {
+    if (!renderer || paused || document.hidden) return;
+    if (!lastTime || time-lastTime>=32) {
+      if (lastTime) elapsed += Math.min(time-lastTime,90)*.001;
+      renderer.draw();
+      lastTime = time;
+    }
+    frameId = requestAnimationFrame(animate);
+  }
+  function syncMotion() {
+    cancelAnimationFrame(frameId);
+    lastTime = 0;
+    ambient.classList.toggle("paused", paused);
+    toggle.hidden = motion.matches;
+    toggle.classList.toggle("paused",paused);
+    var label = paused ? "Play background" : "Pause background";
+    toggle.title = label;
+    toggle.setAttribute("aria-label",label);
+    if (renderer && !document.hidden) {
+      renderer.draw();
+      if (!paused) frameId = requestAnimationFrame(animate);
     }
   }
+  function init() {
+    try { renderer = createFlow(); } catch (e) { renderer = null; }
+    ambient.classList.toggle("rendering",Boolean(renderer));
+    syncMotion();
+  }
+  toggle.addEventListener("click", function () { paused = !paused; syncMotion(); });
+  document.addEventListener("visibilitychange", syncMotion);
+  window.addEventListener("resize",function () {
+    if (renderer) { renderer.resize(); renderer.draw(); }
+  },{passive:true});
+  canvas.addEventListener("webglcontextlost",function (event) {
+    event.preventDefault();
+    renderer = null;
+    ambient.classList.remove("rendering");
+    syncMotion();
+  });
+  canvas.addEventListener("webglcontextrestored",init);
+  if (motion.addEventListener) motion.addEventListener("change",function () {
+    paused = motion.matches;
+    syncMotion();
+  });
   document.getElementById("year").textContent = new Date().getFullYear();
   updateScroll();
+  init();
 })();
-

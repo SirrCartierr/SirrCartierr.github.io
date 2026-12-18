@@ -6,7 +6,7 @@ Software Engineering undergraduate at Universiti Sains Malaysia. Explore my proj
 
 ## Portfolio
 
-The responsive site uses HTML, CSS and JavaScript. It features translucent glass surfaces, a scroll-responsive 3D WebGL object, project artwork and accessible reduced-motion support. A lightweight SVG illustration appears when WebGL is unavailable.
+The site pairs a full-length portrait with a dark red WebGL background that moves as you browse. The pause button freezes the background, and the site respects your device’s reduced motion setting. Browsers without WebGL use a CSS animation.
 
 ## Files
 
@@ -14,7 +14,8 @@ The responsive site uses HTML, CSS and JavaScript. It features translucent glass
 | --- | --- |
 | `index.html` | Portfolio content and page structure |
 | `styles.css` | Visual design and responsive layouts |
-| `portfolio.js` | Scroll effects, 3D rendering and navigation |
+| `portfolio.js` | Background animation, scroll effects and navigation |
+| `ammar-full.webp` | Full-length portrait with a transparent background |
 
 ## Run locally
 
