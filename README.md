@@ -1,15 +1,31 @@
-# Ammar Syarif bin Azali portfolio
+# Ammar Syarif bin Azali
 
-[🌐 View the live portfolio](https://sirrCartierr.github.io/)
+**[View my live portfolio ↗](https://sirrcartierr.github.io/)**
 
-`index.html` is a responsive, single-file portfolio site with a black, wine red, and dark red palette. Its story-led landing page traces the path from Applied Science to Software Engineering and a 2027 internship. The site uses translucent glass panels, larger body copy, and scroll reveals that replay as sections re-enter view. It includes contact links, projects, skills, education, experience, certifications, and languages. No build step, package install, API token, or external script is required.
+Software Engineering undergraduate at Universiti Sains Malaysia. Explore my projects, experience, education and credentials in the portfolio.
 
-## Publish with GitHub Pages
+## Portfolio
 
-1. Create a public repository named `SirrCartierr.github.io`.
-2. Upload `index.html` to the repository root and commit it to the `main` branch.
-3. Open **Settings → Pages** in the repository.
-4. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
-5. GitHub Pages will publish the site at `https://sirrCartierr.github.io/`.
+The responsive site uses HTML, CSS and JavaScript. It features translucent glass surfaces, a scroll-responsive 3D WebGL object, project artwork and accessible reduced-motion support. A lightweight SVG illustration appears when WebGL is unavailable.
 
-The page includes the phone number and email address from the resume. Review those contact links before publishing if either should be changed.
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Portfolio content and page structure |
+| `styles.css` | Visual design and responsive layouts |
+| `portfolio.js` | Scroll effects, 3D rendering and navigation |
+
+## Run locally
+
+Open `index.html` in a browser, or serve this directory with `python3 -m http.server` and visit `http://localhost:8000/`.
+
+## Deployment
+
+GitHub Pages publishes the repository from the root of the `main` branch. Changes to the files are deployed to the [live portfolio](https://sirrcartierr.github.io/).
+
+## Contact
+
+- [Email me](mailto:ammarazali26@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/ammar-syarif-azali-85a811400/)
+- [GitHub](https://github.com/SirrCartierr)
