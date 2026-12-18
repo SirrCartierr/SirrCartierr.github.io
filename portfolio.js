@@ -171,7 +171,7 @@
         return shade*fibres + gleam + .15*bell(z*.9);
       }
       void main(){
-        float t = clock*.26;
+        float t = clock*.325;
         float x = uv.x;
         float y = 1.-uv.y;
         float intro = 1.-smoothstep(0.,.94, depth);
