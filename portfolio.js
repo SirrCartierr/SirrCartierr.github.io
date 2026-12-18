@@ -192,12 +192,14 @@
         light += .34*fold(sy-low,.22+.1*sin(6.*s+t),t*.65);
         float wash = bell((sx-.76-.07*a)*4.05)*bell((sy-.46+.08*b)*2.5);
         float edge = smoothstep(.32,.79,sx);
-        float dim = .045 + .86*edge + .33*(1.-smoothstep(.0,.22,x));
+        float dim = .09 + .76*edge + .31*(1.-smoothstep(.0,.22,x));
         float base = .25*wash+.035*edge;
         float v = (base + .51*light*dim) * (1.-.91*smoothstep(.72,1.02,sy));
-        v *= mix(.33,1.,intro);
+        v *= mix(.48,1.,intro);
         // Keep the contrast of body copy steady while the folds pass behind it.
-        vec3 rgb = vec3(.024,.021,.022) + vec3(v, .026*v+.083*v*v, .019*v+.04*v*v);
+        // A soft highlight roll-off keeps even overlapping folds deep burgundy.
+        float wine = .72*v / (1. + .72*v);
+        vec3 rgb = vec3(.035,.027,.027) + vec3(wine, .045*wine, .10*wine);
         rgb += .012*(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5);
         gl_FragColor = vec4(rgb,1.);
       }`;

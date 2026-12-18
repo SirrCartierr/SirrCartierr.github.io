@@ -6,7 +6,7 @@ Software Engineering undergraduate at Universiti Sains Malaysia. Explore my proj
 
 ## Portfolio
 
-The site pairs a full-length portrait with a dark red WebGL background that moves as you browse. The pause button freezes the background, and the site respects your device’s reduced motion setting. Browsers without WebGL use a CSS animation.
+The site pairs an uncropped photograph with a deep burgundy WebGL background that moves as you browse. The pause button freezes the background, and the site respects your device’s reduced motion setting. Browsers without WebGL use a CSS animation.
 
 ## Files
 
@@ -15,7 +15,7 @@ The site pairs a full-length portrait with a dark red WebGL background that move
 | `index.html` | Portfolio content and page structure |
 | `styles.css` | Visual design and responsive layouts |
 | `portfolio.js` | Background animation, scroll effects and navigation |
-| `ammar-full.webp` | Full-length portrait with a transparent background |
+| `ammar-portrait.jpg` | Original portrait and car interior, with edge shading applied in CSS |
 
 ## Run locally
 
