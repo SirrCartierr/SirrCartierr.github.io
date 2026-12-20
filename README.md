@@ -1,32 +1,29 @@
 # Ammar Syarif bin Azali
 
-**[View my live portfolio ↗](https://sirrcartierr.github.io/)**
+**[Visit my portfolio ↗](https://sirrcartierr.github.io/)**
 
-Software Engineering undergraduate at Universiti Sains Malaysia. Explore my projects, experience, education and credentials in the portfolio.
+I study Computer Science at Universiti Sains Malaysia, specialising in Software Engineering. I’m looking for a software engineering internship in Kuala Lumpur from **15 February to 1 August 2027**.
 
-## Portfolio
+## Selected projects
 
-The site pairs an uncropped photograph with a deep burgundy WebGL background that moves as you browse. The pause button freezes the background, and the site respects your device’s reduced motion setting. Browsers without WebGL use a CSS animation.
-
-## Files
-
-| File | Purpose |
+| Project | My work |
 | --- | --- |
-| `index.html` | Portfolio content and page structure |
-| `styles.css` | Visual design and responsive layouts |
-| `portfolio.js` | Background animation, scroll effects and navigation |
-| `ammar-portrait.jpg` | Original portrait and car interior, with edge shading applied in CSS |
+| [Scarrlett](https://github.com/SirrCartierr/Scarrlett) | Built a macOS music player with local playback, YouTube Music and synchronised lyrics in Swift and SwiftUI. |
+| [Frame](https://sirrcartierr.github.io/frame-film-journal/) | Built a film journal and watchlist using JavaScript and the TMDB API. |
+| [DuitSense](https://sirrcartierr.github.io/DuitSense/) | Developed the spending forecast for a team finance app for students. |
+| [3TapWatch](https://sirrcartierr.github.io/#project-catalogue) | Implemented listing management and genre filters for a local film catalogue. |
+| [Perseus Industries](https://sirrcartierr.github.io/#project-iot) | Helped design and build the React homepage for an IoT services website. |
 
-## Run locally
-
-Open `index.html` in a browser, or serve this directory with `python3 -m http.server` and visit `http://localhost:8000/`.
-
-## Deployment
-
-GitHub Pages publishes the repository from the root of the `main` branch. Changes to the files are deployed to the [live portfolio](https://sirrcartierr.github.io/).
+[Experience](https://sirrcartierr.github.io/#experience) · [Education](https://sirrcartierr.github.io/#education) · [Skills](https://sirrcartierr.github.io/#skills) · [Credentials](https://sirrcartierr.github.io/#certifications)
 
 ## Contact
 
-- [Email me](mailto:ammarazali26@gmail.com)
-- [LinkedIn](https://www.linkedin.com/in/ammar-syarif-azali-85a811400/)
-- [GitHub](https://github.com/SirrCartierr)
+[Email me](mailto:ammarazali26@gmail.com) · [LinkedIn](https://www.linkedin.com/in/ammar-syarif-azali-85a811400/) · [GitHub](https://github.com/SirrCartierr)
+
+## About this site
+
+The editorial design takes inspiration from [Luna Black](https://lunablack.co.za/). Original AI-generated artwork illustrates the projects and the studio setting. The portrait is my own photograph. The layout pairs a scroll-driven gallery on desktop with stacked project entries on smaller screens. Choose **Menu → Pause motion** for a static view. The site also respects the device’s reduced motion setting.
+
+The portfolio uses plain HTML, CSS and JavaScript. The artwork, monogram and fonts are self-hosted in `assets/`. Cormorant Garamond and Tenor Sans are distributed under the [SIL Open Font License](assets/cormorant-license.txt) with [Tenor Sans licence details](assets/tenor-license.txt).
+
+To preview the site locally, run `python3 -m http.server 8000` in the repository root and visit [localhost](http://localhost:8000/). GitHub Pages publishes from the root of `main`. The separate `DuitSense/` directory contains the public finance app demo.
