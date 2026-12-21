@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+  <title>Scarrlett</title>
+  <desc>A black record, cream label and playback controls on vermilion.</desc>
+  <rect width="640" height="800" fill="#bc241c"/>
+  <defs>
+    <linearGradient id="sleeve" x1="0" y1="0" x2=".65" y2=".9">
+      <stop stop-color="#80110f"/><stop offset=".7" stop-color="#c4281d"/><stop offset="1" stop-color="#a61611"/>
+    </linearGradient>
+    <pattern id="band" width="6" height="2" patternUnits="userSpaceOnUse">
+      <path d="M0 0V2" stroke="#121111" stroke-width="3"/>
+    </pattern>
+    <clipPath id="disc"><circle r="321"/></clipPath>
+    <linearGradient id="sheen" x1="0" y1=".3" x2="1" y2=".64">
+      <stop stop-color="#111111"/><stop offset=".18" stop-color="#191819"/>
+      <stop offset=".42" stop-color="#464243"/><stop offset=".51" stop-color="#212021"/>
+      <stop offset=".72" stop-color="#080809"/><stop offset="1" stop-color="#242222"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="800" fill="url(#sleeve)"/>
+  <g transform="translate(320 226)">
+    <circle r="323" cy="6" fill="#5a100a"/>
+    <circle r="321" fill="url(#sheen)" stroke="#0d0909" stroke-width="6"/>
+    <g clip-path="url(#disc)">
+      <path d="M0 0L-350 127L-349 60ZM0 0L350 -127L349 -60Z" fill="#e8dacc" opacity=".1"/>
+      <path d="M0 0L-280 305L-218 310ZM0 0L280 -305L218 -310Z" fill="#fcf3dc" opacity=".08"/>
+      <g fill="none" stroke="#0a090b" stroke-width="2.1">
+        <circle r="120"/>
+        <circle r="124"/>
+        <circle r="128"/>
+        <circle r="132"/>
+        <circle r="136"/>
+        <circle r="140"/>
+        <circle r="144"/>
+        <circle r="148"/>
+        <circle r="152"/>
+        <circle r="156"/>
+        <circle r="160"/>
+        <circle r="164"/>
+        <circle r="168"/>
+        <circle r="172"/>
+        <circle r="176"/>
+        <circle r="180"/>
+        <circle r="184"/>
+        <circle r="188"/>
+        <circle r="192"/>
+        <circle r="196"/>
+        <circle r="200"/>
+        <circle r="204"/>
+        <circle r="208"/>
+        <circle r="212"/>
+        <circle r="216"/>
+        <circle r="220"/>
+        <circle r="224"/>
+        <circle r="228"/>
+        <circle r="232"/>
+        <circle r="236"/>
+        <circle r="240"/>
+        <circle r="244"/>
+        <circle r="248"/>
+        <circle r="252"/>
+        <circle r="256"/>
+        <circle r="260"/>
+        <circle r="264"/>
+        <circle r="268"/>
+        <circle r="272"/>
+        <circle r="276"/>
+        <circle r="280"/>
+        <circle r="284"/>
+        <circle r="288"/>
+        <circle r="292"/>
+        <circle r="296"/>
+        <circle r="300"/>
+        <circle r="304"/>
+        <circle r="308"/>
+        <circle r="312"/>
+      </g>
+      <g fill="none" stroke="#99908b" stroke-width="1.8" opacity=".53">
+        <circle r="314"/><circle r="269"/><circle r="213"/><circle r="175"/><circle r="119"/>
+      </g>
+      <circle r="108" fill="#e9dfce" stroke="#070606" stroke-width="7"/>
+      <circle r="94" fill="none" stroke="#1c1717" stroke-width="2"/>
+      <circle r="8" fill="#120e0e"/>
+      <path d="M-41 -47h82m-67 -8h52m-49 100h46" stroke="#120e0e" stroke-width="4"/>
+      <path d="M-44 29v7M-37 26v13M-30 21v23M-23 26v13M-16 28v10M-9 26v12M-2 19v26M5 16v33M12 24v18M19 26v14M26 22v20M33 25v16M40 29v7" stroke="#b31c14" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(499 643)" fill="#fff3df">
+    <path d="M-56 -13v26l-22 -13ZM-79 -13v26l-22 -13ZM56 -13v26l22 -13ZM79 -13v26l22 -13Z"/>
+    <circle r="37" fill="none" stroke="#fff3df" stroke-width="3"/>
+    <path d="M-9 -17L17 0 -9 17Z"/>
+  </g>
+  <g fill="#fff3df" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+    <text x="42" y="670" font-weight="700" font-size="75" letter-spacing="-3.5">Scarrlett</text>
+    <path d="M46 700H594" stroke="#fff3df" stroke-width="2"/>
+    <g font-size="19" font-weight="600" letter-spacing="2.3">
+      <text x="46" y="749">MUSIC PLAYER</text>
+      <text x="594" y="749" text-anchor="end">macOS</text>
+    </g>
+  </g>
+</svg>

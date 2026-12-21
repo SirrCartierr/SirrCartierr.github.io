@@ -1,0 +1,121 @@
+// A ring of filaments sampled in three dimensions. All waves share one period.
+function createSignal(canvas) {
+  const surface = canvas.getContext("2d", {alpha: false});
+  if (!surface) return null;
+  const buffer = canvas.ownerDocument.createElement("canvas");
+  const glow = buffer.getContext("2d");
+  const {sin, cos, PI, min, max} = Math;
+  const tau = 2 * PI;
+  let seed = 856231;
+  const random = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const dust = Array.from({length: 1250}, () => [random(), random(), random(), random()]);
+  const strands = 185;
+  const rows = Array.from({length: strands}, (_, i) => ({
+    v: (i + random()) / strands,
+    gain: random() ** 3,
+    dot: random(),
+    speed: 1 + Math.floor(3 * random())
+  }));
+  const count = 192;
+  const angles = Array.from({length: count}, (_, j) => {
+    const a = tau * j / count;
+    return {a, sx: cos(a), sy: sin(a)};
+  });
+  const points = new Float32Array(count * 2);
+
+  return function render(t) {
+    const w = canvas.width, h = canvas.height;
+    const portrait = w < h;
+    const unit = min(w * (portrait ? .61 : .44), h * (portrait ? .45 : .82));
+    const px = max(.78, min(w / 1150, h / 680));
+    const k = tau * t;
+    const roll = (portrait ? -.94 : -.47) + .12 * sin(k);
+    const ca = cos(roll), sa = sin(roll);
+    const cx = w * .5, cy = h * (portrait ? .5 : .465);
+    const ctx = surface;
+    ctx.globalCompositeOperation = "source-over";
+    const haze = ctx.createRadialGradient(cx, cy, unit * .18, cx, cy, unit * 1.55);
+    haze.addColorStop(0, "#030204");
+    haze.addColorStop(.55, "#100104");
+    haze.addColorStop(1, "#020103");
+    ctx.fillStyle = haze;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "lighter";
+    ctx.fillStyle = "#d21617";
+    for (const [x, y, r, offset] of dust) {
+      const s = (.5 + r * r * 1.8) * px;
+      ctx.globalAlpha = (.25 + .22 * cos(k * 2 + offset * tau)) * r;
+      ctx.fillRect(w * x + 14 * px * cos(k + offset * tau), y * h + 11 * px * sin(k + offset * tau), s, s);
+    }
+    ctx.globalAlpha = 1;
+    // Animate the spine and twist each cross section independently.
+    for (const p of angles) {
+      const u = p.a;
+      const turn = 2 * u - k + .45 * sin(3 * u + k);
+      p.radius = .91 + .074 * sin(3 * u - k) + .035 * cos(5 * u + k);
+      p.height = .095 * sin(2 * u + k) + .063 * cos(3 * u - 2 * k);
+      p.waist = .38 + .106 * cos(3 * u + k) + .05 * sin(5 * u - k);
+      p.cr = p.waist * cos(turn);
+      p.sr = p.waist * sin(turn);
+      p.curve = .07 * sin(u * 4 + k * 2);
+    }
+
+    for (const row of rows) {
+      const a = row.v * tau;
+      const edge = cos(a + .43 * sin(2 * a + k));
+      const depth = sin(a + .27 * cos(4 * a - k));
+      const drift = .021 * sin(7 * a - 2 * k);
+      const weight = .28 + .72 * (.5 + .5 * sin(3 * a + k)) ** 2;
+      const hot = row.gain > .94;
+      const strength = (.18 + .65 * row.gain) * weight;
+      ctx.lineWidth = px * (hot ? 1.15 : .8);
+      ctx.strokeStyle = hot ? "#ff241b" : "#e10306";
+      ctx.globalAlpha = strength;
+      ctx.beginPath();
+      for (let i = 0; i < count; i++) {
+        const p = angles[i];
+        const radius = p.radius + p.cr * edge - p.sr * depth + drift;
+        const elevation = p.height + (p.sr * edge + p.cr * depth) * .83 + p.curve * depth;
+        const z = .875 * radius * p.sy + .484 * elevation;
+        const projection = unit / (1.13 - .235 * z);
+        const x = radius * p.sx * projection;
+        const y = (.484 * radius * p.sy - .875 * elevation) * projection;
+        const X = cx + x * ca - y * sa;
+        const Y = cy + x * sa + y * ca;
+        points[i * 2] = X;
+        points[i * 2 + 1] = Y;
+        ctx.lineTo(X,Y);
+      }
+      ctx.closePath();
+      ctx.stroke();
+      // Travelling signal points follow the same projected paths as the strands.
+      ctx.fillStyle = hot ? "#ff8470" : "#f62016";
+      ctx.globalAlpha = hot ? 1 : .22 + row.gain * .54;
+      const dots = 12;
+      const start = count * ((row.dot + row.speed * t) % 1);
+      const fract = start % 1;
+      const size = px * (hot ? 2.3 : .8 + row.gain * 1.55);
+      for (let j = 0; j < dots; j++) {
+        const index = ((start | 0) + j * (count / dots)) % count;
+        const next = (index + 1) % count;
+        const x = points[2 * index] * (1 - fract) + points[2 * next] * fract;
+        const y = points[2 * index + 1] * (1 - fract) + points[2 * next + 1] * fract;
+        ctx.fillRect(x, y, size, size);
+      }
+    }
+    // A small light buffer spreads the red highlights without a full-size blur.
+    const bw = Math.ceil(w / 12), bh = Math.ceil(h / 12);
+    if (buffer.width !== bw || buffer.height !== bh) {
+      buffer.width = bw;
+      buffer.height = bh;
+    }
+    glow.drawImage(canvas, 0, 0, bw, bh);
+    ctx.globalAlpha = .62;
+    ctx.drawImage(buffer, 0, 0, w, h);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+  };
+}

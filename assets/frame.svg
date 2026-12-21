@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+  <title>Frame</title>
+  <desc>A cinema aperture, a red horizon and a rating strip.</desc>
+  <rect width="640" height="800" fill="#161517"/>
+  <defs>
+    <pattern id="reel" width="40" height="30" patternUnits="userSpaceOnUse"><rect x="7" y="4" width="25" height="17" rx="3" fill="#dacfba"/></pattern>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#570c12"/><stop offset="1" stop-color="#ec4430"/></linearGradient>
+    <clipPath id="gate"><rect x="16" y="155" width="608" height="327" rx="8"/></clipPath>
+    <path id="star" d="M0 -17 5 -5 17 -5 8 3 11 16 0 9 -11 16 -8 3 -17 -5 -5 -5Z"/>
+  </defs>
+  <rect width="640" height="30" y="120" fill="url(#reel)"/>
+  <rect width="640" height="30" y="510" fill="url(#reel)"/>
+  <g clip-path="url(#gate)">
+    <rect y="155" width="640" height="327" fill="url(#sky)"/>
+    <circle cx="339" cy="311" r="122" fill="#f3e4c8"/>
+    <path d="M0 358L60 302 87 326 140 282 172 316 205 290 262 342 290 313 362 371 464 286 505 318 579 247 640 311V490H0Z" fill="#9a2019"/>
+    <path d="M0 380L87 327 146 346 206 376 250 353 324 408 432 361 463 383 537 319 575 301 640 286V484H0Z" fill="#551619"/>
+    <path d="M0 340L126 374 158 413 253 435 322 449 420 391 448 400 513 360 640 347V497H0Z" fill="#1c1719"/>
+    <path d="M320 448C355 451 360 453 327 459S287 470 406 487H321C241 466 280 463 321 457S341 452 320 448" fill="#dfbe93"/>
+    <g fill="none" stroke="#f1ebdc" stroke-width="3">
+      <path d="M56 240v-43h44M540 197h44v43M56 395v43h44M540 438h44v-43"/>
+    </g>
+  </g>
+  <g fill="#dc352b" transform="translate(403 646)">
+    <use href="#star"/><use x="43" href="#star"/><use x="86" href="#star"/><use x="129" href="#star"/><use x="172" href="#star" fill="none" stroke="#dc352b" stroke-width="2"/>
+  </g>
+  <g fill="#f0e8da" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+    <text x="42" y="670" font-weight="700" font-size="79" letter-spacing="-3.5">Frame</text>
+    <path d="M46 700H594" stroke="#f0e8da" stroke-width="2"/>
+    <g font-size="19" font-weight="600" letter-spacing="2.3">
+      <text x="46" y="749">FILM JOURNAL</text>
+      <text x="594" y="749" text-anchor="end">WEB</text>
+    </g>
+  </g>
+</svg>

@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#160e0b">
+  <meta name="theme-color" content="#050204">
   <title>Ammar Syarif bin Azali — Software Engineering</title>
   <meta name="description" content="Ammar Syarif bin Azali, software engineering student at Universiti Sains Malaysia. Explore five projects, my experience and my 2027 internship availability in Kuala Lumpur.">
   <meta property="og:title" content="Ammar Syarif bin Azali — Software Engineering">
   <meta property="og:description" content="Selected projects in music, film and student finance. Based in Shah Alam, Malaysia.">
   <meta property="og:url" content="https://sirrcartierr.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://sirrcartierr.github.io/assets/studio.webp">
-  <meta property="og:image:alt" content="A ruby-red computer with a carved dragon above the screen.">
+  <meta property="og:image" content="https://sirrcartierr.github.io/assets/signal.webp">
+  <meta property="og:image:alt" content="A swirl of red light trails and travelling signals on black.">
   <link rel="canonical" href="https://sirrcartierr.github.io/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/tenor-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/studio.webp" as="image" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
-  <link rel="preload" href="assets/studio-mobile.webp" as="image" media="(max-aspect-ratio: 999/1000)" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=studio1">
-  <script src="portfolio.js?v=studio1" defer></script>
+  <link rel="preload" href="assets/signal.webp" as="image" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+  <link rel="preload" href="assets/signal-tall.webp" as="image" media="(max-aspect-ratio: 999/1000)" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=signal1">
+  <script src="signal.js?v=signal1" defer></script>
+  <script src="portfolio.js?v=signal1" defer></script>
 </head>
 <body>
   <a class="skip" href="#overview">Skip to introduction</a>
@@ -65,10 +66,13 @@
 
   <main>
     <section class="hero on-dark" id="top" aria-label="Introduction">
-      <picture class="studio" aria-hidden="true">
-        <source media="(max-aspect-ratio: 999/1000)" srcset="assets/studio-mobile.webp">
-        <img src="assets/studio.webp" fetchpriority="high" width="1672" height="941" alt="">
-      </picture>
+      <div class="signal" aria-hidden="true">
+        <picture>
+          <source media="(max-aspect-ratio: 999/1000)" srcset="assets/signal-tall.webp">
+          <img src="assets/signal.webp" fetchpriority="high" width="1600" height="900" alt="">
+        </picture>
+        <canvas></canvas>
+      </div>
       <div class="hero-line tiny">
         <p>Software Engineering<br>Student</p>
         <a href="#overview" aria-label="Scroll to introduction" class="entrance">
@@ -83,19 +87,19 @@
     </section>
 
     <section class="statement" id="overview" aria-labelledby="about-title">
-      <h2 class="display reveal" id="about-title"><span>I’m Ammar Syarif bin Azali.</span> I study software engineering at Universiti Sains Malaysia and build apps for music, film and student life.</h2>
+      <h2 class="display reveal" id="about-title"><span>I’m Ammar Syarif bin Azali.</span> I study software engineering at Universiti Sains Malaysia and use AI to turn early ideas into working prototypes.</h2>
       <a class="line-link reveal" href="#contact">Open to internships in Kuala Lumpur <span>↘</span></a>
     </section>
 
     <nav class="gallery" aria-label="Visual project index">
       <div class="filmstrip">
-        <a href="#project-finance" class="still small"><span class="print ledger"></span><span>DuitSense</span></a>
-        <a href="#project-film" class="still wide"><span class="print projector"></span><span>Frame</span></a>
+        <a href="#project-finance" class="still small"><span class="print duitsense"></span><span>DuitSense</span></a>
+        <a href="#project-film" class="still wide"><span class="print frame"></span><span>Frame</span></a>
         <a href="#experience" class="still tall"><img src="ammar-portrait.jpg" alt="" width="1079" height="1492" loading="lazy"><span>Experience</span></a>
-        <a href="#project-music" class="still wide"><span class="print vinyl"></span><span>Scarrlett</span></a>
-        <a href="#project-iot" class="still small"><span class="print circuit"></span><span>Perseus Industries</span></a>
-        <a href="#project-catalogue" class="still tall"><span class="print theatre"></span><span>3TapWatch</span></a>
-        <a href="#contact" class="still wide"><span class="print skyline"></span><span>Kuala Lumpur</span></a>
+        <a href="#project-music" class="still wide"><span class="print scarrlett"></span><span>Scarrlett</span></a>
+        <a href="#project-iot" class="still small"><span class="print perseus"></span><span>Perseus Industries</span></a>
+        <a href="#project-catalogue" class="still tall"><span class="print threetap"></span><span>3TapWatch</span></a>
+        <a href="#top" class="still wide"><span class="print light-trails"></span><span>Back to top</span></a>
       </div>
     </nav>
 
@@ -108,7 +112,7 @@
       <div class="reel">
         <div class="reel-stage" aria-hidden="true"></div>
         <article id="project-music" class="project">
-          <div class="arch"><span class="print vinyl"></span></div>
+          <div class="arch"><span class="print scarrlett"></span></div>
           <div class="project-info">
             <p class="tiny">01 / 05 &nbsp; · &nbsp; 2026</p>
             <h3>Scarrlett</h3>
@@ -118,7 +122,7 @@
           <ul aria-label="Scarrlett technologies"><li>Swift</li><li>SwiftUI</li><li>AVFoundation</li><li>WebKit</li><li>MusicKit</li><li>Xcode</li></ul>
         </article>
         <article id="project-film" class="project">
-          <div class="arch"><span class="print projector"></span></div>
+          <div class="arch"><span class="print frame"></span></div>
           <div class="project-info">
             <p class="tiny">02 / 05 &nbsp; · &nbsp; 2026</p>
             <h3>Frame</h3>
@@ -128,7 +132,7 @@
           <ul aria-label="Frame technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TMDB API</li><li>GitHub Pages</li></ul>
         </article>
         <article id="project-finance" class="project">
-          <div class="arch"><span class="print ledger"></span></div>
+          <div class="arch"><span class="print duitsense"></span></div>
           <div class="project-info">
             <p class="tiny">03 / 05 &nbsp; · &nbsp; 2026</p>
             <h3>DuitSense</h3>
@@ -138,7 +142,7 @@
           <ul aria-label="DuitSense technologies"><li>JavaScript</li><li>PostgreSQL</li><li>GitHub</li><li>Codex</li></ul>
         </article>
         <article id="project-catalogue" class="project">
-          <div class="arch"><span class="print theatre"></span></div>
+          <div class="arch"><span class="print threetap"></span></div>
           <div class="project-info">
             <p class="tiny">04 / 05 &nbsp; · &nbsp; 2025</p>
             <h3>3TapWatch</h3>
@@ -148,7 +152,7 @@
           <ul aria-label="3TapWatch technologies"><li>JavaScript</li><li>React</li><li>Node.js</li><li>MySQL</li><li>Visual Studio Code</li><li>GitHub</li></ul>
         </article>
         <article id="project-iot" class="project">
-          <div class="arch"><span class="print circuit"></span></div>
+          <div class="arch"><span class="print perseus"></span></div>
           <div class="project-info">
             <p class="tiny">05 / 05 &nbsp; · &nbsp; 2025</p>
             <h3>Perseus Industries</h3>

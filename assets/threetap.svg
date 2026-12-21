@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+  <title>3TapWatch</title>
+  <desc>A pair of perforated cinema tickets with a barcode.</desc>
+  <rect width="640" height="800" fill="#a51d15"/>
+  <defs>
+    <path id="ticket" d="M-236 -115H236Q236 -93 258 -93V-20a20 20 0 0 0 0 40V93Q236 93 236 115H-236Q-236 93 -258 93V20a20 20 0 0 0 0 -40V-93Q-236 -93 -236 -115Z"/>
+    <path id="perforation" d="M135 -115V115" stroke-width="3" stroke-dasharray="7 6"/>
+    <g id="stripes" stroke="currentColor" stroke-width="3">
+      <path d="M162 -80h65" stroke-width="2"/>
+      <path d="M162 -75h65" stroke-width="1"/>
+      <path d="M162 -70h65" stroke-width="3"/>
+      <path d="M162 -65h65" stroke-width="5"/>
+      <path d="M162 -60h65" stroke-width="3"/>
+      <path d="M162 -55h65" stroke-width="1"/>
+      <path d="M162 -50h65" stroke-width="4"/>
+      <path d="M162 -45h65" stroke-width="2"/>
+      <path d="M162 -40h65" stroke-width="2"/>
+      <path d="M162 -35h65" stroke-width="4"/>
+      <path d="M162 -30h65" stroke-width="2"/>
+      <path d="M162 -25h65" stroke-width="1"/>
+      <path d="M162 -20h65" stroke-width="3"/>
+      <path d="M162 -15h65" stroke-width="5"/>
+      <path d="M162 -10h65" stroke-width="3"/>
+      <path d="M162 -5h65" stroke-width="1"/>
+      <path d="M162 0h65" stroke-width="4"/>
+      <path d="M162 5h65" stroke-width="2"/>
+      <path d="M162 10h65" stroke-width="2"/>
+      <path d="M162 15h65" stroke-width="4"/>
+      <path d="M162 20h65" stroke-width="2"/>
+      <path d="M162 25h65" stroke-width="1"/>
+      <path d="M162 30h65" stroke-width="3"/>
+      <path d="M162 35h65" stroke-width="5"/>
+      <path d="M162 40h65" stroke-width="3"/>
+      <path d="M162 45h65" stroke-width="1"/>
+      <path d="M162 50h65" stroke-width="4"/>
+      <path d="M162 55h65" stroke-width="2"/>
+      <path d="M162 60h65" stroke-width="2"/>
+      <path d="M162 65h65" stroke-width="4"/>
+      <path d="M162 70h65" stroke-width="2"/>
+      <path d="M162 75h65" stroke-width="1"/>
+      <path d="M162 80h65" stroke-width="3"/>
+    </g>
+  </defs>
+  <g transform="translate(269 285) rotate(-19)" fill="#e8dbc7" font-family="Helvetica Neue,Arial,sans-serif">
+    <use href="#ticket" fill="#171515"/><use href="#perforation" stroke="#eadbc9"/>
+    <use href="#stripes" color="#e8dbc7"/>
+    <text font-size="24" x="-182" y="-56" letter-spacing="4">KUALA LUMPUR</text>
+    <path d="M-220 -38H100M-220 56H100" stroke="#e8dbc7" stroke-width="3"/>
+    <text font-size="70" font-weight="bold" x="-214" y="33" letter-spacing="-4">CINEMA</text>
+  </g>
+  <g transform="translate(356 390) rotate(12)" font-family="Helvetica Neue,Arial,sans-serif" fill="#191717">
+    <use href="#ticket" fill="#f0e4ce"/><use href="#perforation" stroke="#161515"/>
+    <use href="#stripes" color="#1e1919"/>
+    <text font-size="21" x="-223" y="-68" letter-spacing="2">ADMIT ONE</text><text font-size="21" text-anchor="end" x="100" y="-68">NO. 003</text>
+    <path d="M-225 -50H100M-225 48H100" stroke="#32221b" stroke-width="3"/>
+    <text font-size="67" font-weight="bold" x="-218" y="23" letter-spacing="-3">3TAP</text>
+    <circle cx="62" cy="-2" r="34" fill="#a51d15"/><path d="M52 -20 79 -2 52 16Z" fill="#f6ead8"/>
+    <text font-size="19" x="-223" y="84" letter-spacing="3">HALL 03</text><text font-size="19" text-anchor="end" x="98" y="84" letter-spacing="3">SEAT A12</text>
+  </g>
+  <g fill="#f7e9d6" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+    <text x="42" y="670" font-weight="700" font-size="76" letter-spacing="-3.5">3TapWatch</text>
+    <path d="M46 700H594" stroke="#f7e9d6" stroke-width="2"/>
+    <g font-size="19" font-weight="600" letter-spacing="2.3">
+      <text x="46" y="749">LOCAL FILM CATALOGUE</text>
+      <text x="594" y="749" text-anchor="end">TEAM</text>
+    </g>
+  </g>
+</svg>

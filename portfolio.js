@@ -14,7 +14,7 @@
   const motionSwitch = one(".motion-switch");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const desktop = matchMedia("(min-width: 861px) and (min-height: 550px)");
-  const studio = one(".studio");
+  const signal = one(".signal");
   const strip = one(".filmstrip");
   const reel = one(".reel");
   const stage = one(".reel-stage");
@@ -24,6 +24,53 @@
   let motion = !reduced.matches;
   let pending = 0;
   let closing;
+
+  // Pause the light field when it is covered or out of view. Keep the phase on resume.
+  const canvas = one(".signal canvas");
+  const draw = typeof createSignal === "function" && createSignal(canvas);
+  const period = 18000;
+  let elapsed = 0;
+  let previous = null;
+  let animationFrame = 0;
+  let inView = true;
+  let resizePending = true;
+  function renderSignal(now) {
+    animationFrame = requestAnimationFrame(renderSignal);
+    if (previous !== null && now - previous < 32 && !resizePending) return;
+    if (resizePending) {
+      const {clientWidth: w, clientHeight: h} = canvas;
+      const scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1280000 / (w * h)));
+      canvas.width = Math.max(1, Math.round(w * scale));
+      canvas.height = Math.max(1, Math.round(h * scale));
+      resizePending = false;
+    }
+    if (previous !== null) elapsed = (elapsed + Math.min(now - previous, 90)) % period;
+    previous = now;
+    draw(elapsed / period);
+    canvas.classList.add("drawn");
+  }
+  function syncSignal() {
+    const run = motion && inView && !document.hidden && !root.classList.contains("menu-open");
+    if (draw && run && !animationFrame) {
+      animationFrame = requestAnimationFrame(renderSignal);
+    } else if (!run && animationFrame) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+      previous = null;
+    }
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncSignal();
+    }).observe(one("#top"));
+  }
+  window.addEventListener("resize", () => {
+    resizePending = true;
+    if (!motion) canvas.classList.remove("drawn");
+  });
+  document.addEventListener("visibilitychange", syncSignal);
+
 
   one("#year").textContent = new Date().getFullYear();
   menuLinks.forEach((link, i) => {
@@ -47,6 +94,7 @@
     menu.inert = !open;
     root.classList.toggle("menu-open", open);
     page.forEach(el => { el.inert = open; });
+    syncSignal();
     trigger.setAttribute("aria-expanded", String(open));
     trigger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     if (open) trigger.focus({preventScroll: true});
@@ -118,10 +166,10 @@
       item.hidden = false;
       item.style.visibility = "visible";
       const shrink = ease(clamp((distance - .15) / .7));
-      const size = 1 - .72 * shrink;
+      const size = 1 - .80 * shrink;
       const shift = distance <= 1
-        ? .39 * (.64 * shrink + .36 * distance)
-        : .39 + (distance - 1) * .3;
+        ? .41 * (.64 * shrink + .36 * distance)
+        : .41 + (distance - 1) * .3;
       const y = direction * shift * height;
       item.style.transform = "translateY(calc(-50% + " + y.toFixed(2) + "px)) scale(" + size.toFixed(4) + ")";
       item.style.filter = "grayscale(" + shrink.toFixed(3) + ")";
@@ -138,6 +186,15 @@
     }
   });
 
+  function updateStack() {
+    // Keep each cover at full size while visitors read the text underneath it.
+    const positions = entries.map(item => item.getBoundingClientRect().top);
+    positions.forEach((top, i) => {
+      const edge = ease(clamp((top / innerHeight - .45) / .5));
+      entries[i].style.setProperty("--cover-scale", String(1 - edge * .19));
+      entries[i].style.setProperty("--cover-gray", String(edge));
+    });
+  }
   function paint() {
     pending = 0;
     const boundary = mast.getBoundingClientRect().bottom * .62;
@@ -148,7 +205,7 @@
     mast.classList.toggle("on-dark", onDark || root.classList.contains("menu-open"));
     if (!motion) return;
     if (scrollY < innerHeight * 1.25) {
-      studio.style.setProperty("--drift", (Math.max(0, scrollY) * .34).toFixed(1) + "px");
+      signal.style.setProperty("--drift", (Math.max(0, scrollY) * .34).toFixed(1) + "px");
     }
     const gallery = strip.parentElement.getBoundingClientRect();
     if (gallery.top <= innerHeight && gallery.bottom >= 0) {
@@ -157,6 +214,7 @@
       strip.style.setProperty("--slide", ((.5 - progress) * travel).toFixed(1) + "px");
     }
     if (desktop.matches) updateReel();
+    else if (innerWidth <= 860) updateStack();
   }
   function requestPaint() {
     if (!pending) pending = requestAnimationFrame(paint);
@@ -176,12 +234,13 @@
   }, {rootMargin: "0px 0px -4% 0px"}) : null;
   function setMotion(enabled) {
     motion = enabled;
+    syncSignal();
     root.classList.toggle("still-mode", !motion);
     root.classList.toggle("motion-enabled", motion);
     root.classList.toggle("animated", motion);
     motionSwitch.textContent = motion ? "Pause motion" : "Enable motion";
     if (!motion) {
-      studio.style.removeProperty("--drift");
+      signal.style.removeProperty("--drift");
       strip.style.removeProperty("--slide");
       observer?.disconnect();
       all(".waiting").forEach(el => el.classList.remove("waiting"));

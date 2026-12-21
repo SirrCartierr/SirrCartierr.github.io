@@ -22,7 +22,7 @@ I study Computer Science at Universiti Sains Malaysia, specialising in Software 
 
 ## About this site
 
-The editorial design takes inspiration from [Luna Black](https://lunablack.co.za/). Original AI-generated artwork illustrates the projects and the studio setting. The portrait is my own photograph. The layout pairs a scroll-driven gallery on desktop with stacked project entries on smaller screens. Choose **Menu → Pause motion** for a static view. The site also respects the device’s reduced motion setting.
+The editorial design takes inspiration from [Luna Black](https://lunablack.co.za/). The opening animation draws a ring of moving light trails in JavaScript on an 18-second loop. Five original vector covers illustrate the projects. The portrait is my own photograph. As you scroll, the project covers expand on desktop and stack on smaller screens. Choose **Menu → Pause motion** for a static view. The site also respects the device’s reduced motion setting.
 
 The portfolio uses plain HTML, CSS and JavaScript. The artwork, monogram and fonts are self-hosted in `assets/`. Cormorant Garamond and Tenor Sans are distributed under the [SIL Open Font License](assets/cormorant-license.txt) with [Tenor Sans licence details](assets/tenor-license.txt).
 

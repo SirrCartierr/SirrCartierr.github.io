@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+  <title>DuitSense</title>
+  <desc>Spending lines lead into a dotted forecast across a fine grid.</desc>
+  <rect width="640" height="800" fill="#e4dac9"/>
+  <defs>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M0 56V0H56" fill="none" stroke="#9e978c" stroke-width="1.4"/>
+      <circle r="2.8" fill="#938b7f"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ad1914" stop-opacity=".67"/><stop offset="1" stop-color="#ad1914" stop-opacity="0"/></linearGradient>
+    <pattern id="hatched" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(32)">
+      <path d="M0 0V10" stroke="#b12c1f" stroke-width="2.2"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="560" fill="url(#grid)"/>
+  <g transform="translate(222 104)" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" font-weight="600" letter-spacing="1">
+    <path d="M0 0H54m-54 41H54" stroke="#181414" stroke-width="4"/>
+    <path d="M0 41H54" stroke="#e4dac9" stroke-width="7"/>
+    <path d="M0 41H54" stroke="#af1b16" stroke-width="5" stroke-dasharray="9 6"/>
+    <text x="74" y="7">Spending</text><text x="74" y="48">Forecast</text>
+  </g>
+  <path d="M-4 499L80 433 130 458 208 332 247 354 277 340 325 371 390 281V560H0Z" fill="url(#fade)"/>
+  <path d="M390 281L441 292 472 222 525 246 560 180 644 151V560H390Z" fill="url(#hatched)" opacity=".5"/>
+  <path d="M-4 499L80 433 130 458 208 332 247 354 277 340 325 371 390 281" fill="none" stroke="#211c1b" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M390 281L441 292 472 222 525 246 560 180 644 151" fill="none" stroke="#b1201a" stroke-width="8" stroke-dasharray="13 10" stroke-linejoin="round"/>
+  <path d="M390 193V545" stroke="#251a19" stroke-width="2.3" stroke-dasharray="6 7"/>
+  <circle cx="390" cy="281" r="27" fill="#a82016" opacity=".19"/>
+  <circle cx="390" cy="281" r="14" fill="#b41e13" stroke="#f4ecde" stroke-width="5"/>
+  <path d="M501 664l31-32 17 15 42-44m-36 2h36v34" stroke="#ad2018" stroke-width="8" fill="none"/>
+  <g fill="#171514" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+    <text x="42" y="670" font-weight="700" font-size="79" letter-spacing="-3.5">DuitSense</text>
+    <path d="M46 700H594" stroke="#171514" stroke-width="2"/>
+    <g font-size="19" font-weight="600" letter-spacing="2.3">
+      <text x="46" y="749">STUDENT FINANCE</text>
+      <text x="594" y="749" text-anchor="end">TEAM</text>
+    </g>
+  </g>
+</svg>
