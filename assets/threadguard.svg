@@ -1,5 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+<svg id="play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
   <title>ThreadGuard</title>
+  <style>
+    @keyframes lift {
+      from { transform: translateY(8px) rotate(-3deg) }
+      to { transform: translateY(-20px) rotate(4deg) }
+    }
+    @keyframes threads {
+      from { transform: rotate(-6deg) scale(1.05) }
+      to { transform: rotate(6deg) scale(.96) }
+    }
+    @keyframes check {
+      0% { transform: scale(.95); opacity: 0 }
+      15% { opacity: .82 }
+      85%, 100% { transform: scale(1.46); opacity: 0 }
+    }
+    :target .mail { animation: lift 3.2s ease-in-out infinite alternate }
+    :target .mesh { animation: threads 6.4s ease-in-out infinite alternate }
+    :target .seal { animation: check 3.2s ease-out infinite; transform-origin: 0 10px }
+    :target .seal + .seal { animation-delay: -2.75s }
+  </style>
   <desc>A cream envelope sealed with the ThreadGuard spider over a network of fine threads.</desc>
   <defs>
     <clipPath id="panel"><path d="M0 0H640V554H0Z"/></clipPath>
@@ -13,18 +32,24 @@
   <g clip-path="url(#panel)">
     <rect width="640" height="570" fill="url(#ink)"/>
     <g transform="translate(320 309) rotate(-12)" fill="none" stroke="#f27660" stroke-width="1.8" opacity=".62">
-      <path d="M0 -600V600M-600 0H600M-520 -300 520 300M-520 300 520 -300M-300 520 300 -520M-300 -520 300 520"/>
-      <use href="#web"/><use href="#web" transform="scale(1.24)"/><use href="#web" transform="scale(1.55)"/><use href="#web" transform="scale(1.93)"/><use href="#web" transform="scale(2.38)"/>
+      <g class="mesh">
+        <path d="M0 -600V600M-600 0H600M-520 -300 520 300M-520 300 520 -300M-300 520 300 -520M-300 -520 300 520"/>
+        <use href="#web"/><use href="#web" transform="scale(1.24)"/><use href="#web" transform="scale(1.55)"/><use href="#web" transform="scale(1.93)"/><use href="#web" transform="scale(2.38)"/>
+      </g>
     </g>
     <g transform="translate(320 302) rotate(-10)">
-      <rect x="-208" y="-130" width="426" height="298" rx="17" fill="#260809" opacity=".85"/>
-      <rect x="-213" y="-145" width="426" height="290" rx="16" fill="#dfd4c2" stroke="#161416" stroke-width="5"/>
-      <path d="M-211 130 -30 -11Q0 -34 30 -11L211 130Q209 145 196 145H-196Q-211 145 -211 130Z" fill="#f0e4cd" stroke="#161416" stroke-width="5"/>
-      <path d="M-210 -132 -28 15Q0 36 28 15L210 -132Q209 -145 195 -145H-195Q-209 -145 -210 -132Z" fill="#fff4de" stroke="#161416" stroke-width="5"/>
-      <circle r="91" cy="10" fill="#171517" stroke="#f0e4cd" stroke-width="5"/>
-      <g transform="translate(0 10) scale(.77)" fill="#e73126">
-        <use href="#legs"/><use href="#legs" transform="scale(-1 1)"/>
-        <path fill-rule="evenodd" d="M0 -65 20 -28 8 0 17 17 0 65 -17 17 -8 0 -20 -28ZM0 -45 -7 -28 0 -11 7 -28ZM0 15 -5 21 0 36 5 21Z"/>
+      <g class="mail">
+        <rect x="-208" y="-130" width="426" height="298" rx="17" fill="#260809" opacity=".85"/>
+        <rect x="-213" y="-145" width="426" height="290" rx="16" fill="#dfd4c2" stroke="#161416" stroke-width="5"/>
+        <path d="M-211 130 -30 -11Q0 -34 30 -11L211 130Q209 145 196 145H-196Q-211 145 -211 130Z" fill="#f0e4cd" stroke="#161416" stroke-width="5"/>
+        <path d="M-210 -132 -28 15Q0 36 28 15L210 -132Q209 -145 195 -145H-195Q-209 -145 -210 -132Z" fill="#fff4de" stroke="#161416" stroke-width="5"/>
+        <circle class="seal" r="93" cy="10" fill="none" opacity="0" stroke="#ac1911" stroke-width="5"/>
+        <circle class="seal" r="93" cy="10" fill="none" opacity="0" stroke="#ac1911" stroke-width="2"/>
+        <circle r="91" cy="10" fill="#171517" stroke="#f0e4cd" stroke-width="5"/>
+        <g transform="translate(0 10) scale(.77)" fill="#e73126">
+          <use href="#legs"/><use href="#legs" transform="scale(-1 1)"/>
+          <path fill-rule="evenodd" d="M0 -65 20 -28 8 0 17 17 0 65 -17 17 -8 0 -20 -28ZM0 -45 -7 -28 0 -11 7 -28ZM0 15 -5 21 0 36 5 21Z"/>
+        </g>
       </g>
     </g>
   </g>

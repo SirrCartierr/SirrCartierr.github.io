@@ -1,5 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+<svg id="play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
   <title>Perseus</title>
+  <style>
+    @keyframes transmit {
+      0% { stroke-dashoffset: 32; opacity: 0 }
+      12% { opacity: 1 }
+      82% { opacity: 1 }
+      100% { stroke-dashoffset: -262; opacity: 0 }
+    }
+    @keyframes wifi {
+      0%, 70%, 100% { opacity: .35 }
+      20%, 44% { opacity: 1 }
+    }
+    :target .pulse { animation: transmit 2.4s linear infinite }
+    :target .pulse:nth-child(even) { animation-delay: -1.2s }
+    :target .wifi path { animation: wifi 2.4s ease-in-out infinite }
+    :target .wifi path:nth-child(2) { animation-delay: .28s }
+    :target .wifi path:nth-child(3) { animation-delay: .56s }
+  </style>
   <desc>Printed circuit traces converge on a central communications chip.</desc>
   <rect width="640" height="800" fill="#181819"/>
   <defs>
@@ -14,6 +31,7 @@
       <circle cx="132" cy="-267" r="8" fill="#db3a2b" stroke="none"/>
       <path stroke-width="12" stroke="#d3c9bb" d="M-91 -101v-27M-65 -101v-27M-39 -101v-27M-13 -101v-27M13 -101v-27M39 -101v-27M65 -101v-27M91 -101v-27"/>
     </g>
+    <path id="route" d="M-13 -128V-315M65 -128V-145L132 -212V-267M-91 -128V-140L-183 -232V-340M39 -128V-161L75 -197V-234"/>
     <clipPath id="edge"><rect width="640" height="551"/></clipPath>
   </defs>
   <g clip-path="url(#edge)">
@@ -21,10 +39,20 @@
     <g transform="translate(320 296) rotate(-12)">
       <use href="#traces"/><use href="#traces" transform="rotate(90)"/>
       <use href="#traces" transform="rotate(180)"/><use href="#traces" transform="rotate(270)"/>
+      <g fill="none" stroke="#ff4b29" stroke-width="7" stroke-dasharray="32 320" stroke-linecap="round" opacity=".98">
+        <use class="pulse" href="#route" opacity="0"/>
+        <use class="pulse" href="#route" transform="rotate(90)" opacity="0"/>
+        <use class="pulse" href="#route" transform="rotate(180)" opacity="0"/>
+        <use class="pulse" href="#route" transform="rotate(270)" opacity="0"/>
+      </g>
       <rect x="-110" y="-110" width="220" height="220" rx="16" fill="#ad241c" stroke="#47110c" stroke-width="5"/>
       <rect x="-93" y="-93" width="186" height="186" rx="9" fill="#1f191a" stroke="#e75c44" stroke-width="3"/>
       <circle cy="35" r="11" fill="#efe6db"/>
-      <path d="M-30 12Q0 -18 30 12M-48 -7Q0 -54 48 -7M-65 -25Q0 -90 65 -25" fill="none" stroke="#efe6db" stroke-width="11"/>
+      <g class="wifi" fill="none" stroke="#efe6db" stroke-width="11">
+        <path d="M-30 12Q0 -18 30 12"/>
+        <path d="M-48 -7Q0 -54 48 -7"/>
+        <path d="M-65 -25Q0 -90 65 -25"/>
+      </g>
     </g>
   </g>
   <text font-family="Helvetica Neue,Arial,sans-serif" x="594" y="666" text-anchor="end" font-weight="600" font-size="26" letter-spacing="2" fill="#f4ece1">INDUSTRIES</text>

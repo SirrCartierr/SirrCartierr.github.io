@@ -1,5 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+<svg id="play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
   <title>Scarrlett</title>
+  <style>
+    @keyframes spin { to { transform: rotate(360deg) } }
+    :target .vinyl { animation: spin 5.6s linear infinite }
+    :target .grooves { animation: spin 5.6s linear infinite }
+    :target .playhead { animation: spin 7.6s linear infinite }
+  </style>
   <desc>A black record, cream label and playback controls on vermilion.</desc>
   <rect width="640" height="800" fill="#bc241c"/>
   <defs>
@@ -77,16 +83,25 @@
       <g fill="none" stroke="#99908b" stroke-width="1.8" opacity=".53">
         <circle r="314"/><circle r="269"/><circle r="213"/><circle r="175"/><circle r="119"/>
       </g>
-      <circle r="108" fill="#e9dfce" stroke="#070606" stroke-width="7"/>
-      <circle r="94" fill="none" stroke="#1c1717" stroke-width="2"/>
-      <circle r="8" fill="#120e0e"/>
-      <path d="M-41 -47h82m-67 -8h52m-49 100h46" stroke="#120e0e" stroke-width="4"/>
-      <path d="M-44 29v7M-37 26v13M-30 21v23M-23 26v13M-16 28v10M-9 26v12M-2 19v26M5 16v33M12 24v18M19 26v14M26 22v20M33 25v16M40 29v7" stroke="#b31c14" stroke-width="4" stroke-linecap="round"/>
+      <g class="grooves" fill="none" stroke="#fff5e9" stroke-opacity=".18" stroke-width="2.5">
+        <circle r="161" stroke-dasharray="172 460 84 335"/>
+        <circle r="197" stroke-dasharray="23 370 98 651"/>
+        <circle r="234" stroke-dasharray="234 833 55 371" transform="rotate(143)"/>
+        <circle r="284" stroke-dasharray="351 713 155 620" transform="rotate(-39)"/>
+      </g>
+      <g class="vinyl">
+        <circle r="108" fill="#e9dfce" stroke="#070606" stroke-width="7"/>
+        <circle r="94" fill="none" stroke="#1c1717" stroke-width="2"/>
+        <circle r="8" fill="#120e0e"/>
+        <path d="M-41 -47h82m-67 -8h52m-49 100h46" stroke="#120e0e" stroke-width="4"/>
+        <path d="M-44 29v7M-37 26v13M-30 21v23M-23 26v13M-16 28v10M-9 26v12M-2 19v26M5 16v33M12 24v18M19 26v14M26 22v20M33 25v16M40 29v7" stroke="#b31c14" stroke-width="4" stroke-linecap="round"/>
+      </g>
     </g>
   </g>
   <g transform="translate(499 643)" fill="#fff3df">
     <path d="M-56 -13v26l-22 -13ZM-79 -13v26l-22 -13ZM56 -13v26l22 -13ZM79 -13v26l22 -13Z"/>
     <circle r="37" fill="none" stroke="#fff3df" stroke-width="3"/>
+    <g class="playhead"><circle cy="-37" r="6"/></g>
     <path d="M-9 -17L17 0 -9 17Z"/>
   </g>
   <g fill="#fff3df" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">

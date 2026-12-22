@@ -35,16 +35,21 @@ function createSignal(canvas) {
     const force = pointer?.strength || 0;
     const mouseX = (pointer?.x ?? .5) * w;
     const mouseY = (pointer?.y ?? .5) * h;
-    const horizontal = (2 * mouseX / w - 1) * force;
-    const vertical = (2 * mouseY / h - 1) * force;
-    const reach = min(w, h) * .30;
+    const orbitX = (pointer?.orbitX ?? .5) * w, orbitY = (pointer?.orbitY ?? .5) * h;
+    const horizontal = sin(PI * (orbitX / w - .5)) * force;
+    const vertical = sin(PI * (orbitY / h - .5)) * force;
+    const vx = (mouseX - orbitX) * force, vy = (mouseY - orbitY) * force;
+    const speed = min(1, Math.hypot(vx, vy) / (unit * .32));
+    const reach = min(w, h) * (.42 + .1 * speed);
     const invReach = 1 / (reach * reach);
-    const roll = (portrait ? -.94 : -.47) + .12 * sin(k) + .16 * horizontal;
-    const tilt = .505 + .17 * vertical;
+    const roll = (portrait ? -.94 : -.47) + .12 * sin(k) + .22 * horizontal;
+    const tilt = .505 + .32 * vertical;
+    const yaw = .49 * horizontal;
+    const yawCos = cos(yaw), yawSin = sin(yaw);
     const tiltCos = cos(tilt), tiltSin = sin(tilt);
     const ca = cos(roll), sa = sin(roll);
-    const cx = w * .5 + unit * horizontal * .083;
-    const cy = h * (portrait ? .5 : .465) + unit * vertical * .065;
+    const cx = w * .5 + unit * horizontal * .142;
+    const cy = h * (portrait ? .5 : .465) + unit * vertical * .118;
     const ctx = surface;
     ctx.globalCompositeOperation = "source-over";
     const haze = ctx.createRadialGradient(cx, cy, unit * .18, cx, cy, unit * 1.55);
@@ -56,10 +61,10 @@ function createSignal(canvas) {
     ctx.globalCompositeOperation = "lighter";
     if (force > 0) {
       const focus = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, reach);
-      focus.addColorStop(0, "#a41512");
-      focus.addColorStop(.28, "#50070a");
+      focus.addColorStop(0, "#c41710");
+      focus.addColorStop(.25, "#590406");
       focus.addColorStop(1, "rgba(40,0,2,0)");
-      ctx.globalAlpha = .52 * force;
+      ctx.globalAlpha = (.56 + speed * .24) * force;
       ctx.fillStyle = focus;
       ctx.fillRect(mouseX - reach, mouseY - reach, 2 * reach, 2 * reach);
     }
@@ -67,8 +72,9 @@ function createSignal(canvas) {
     for (const [x, y, r, offset] of dust) {
       const s = (.5 + r * r * 1.8) * px;
       ctx.globalAlpha = (.25 + .22 * cos(k * 2 + offset * tau)) * r;
-      ctx.fillRect(w * x + 14 * px * cos(k + offset * tau) + 21 * r * horizontal * px,
-        y * h + 11 * px * sin(k + offset * tau) + 21 * r * vertical * px, s, s);
+      const layer = (r * r - .3) * unit;
+      ctx.fillRect(w * x + 14 * px * cos(k + offset * tau) + .26 * layer * horizontal,
+        y * h + 11 * px * sin(k + offset * tau) + .22 * layer * vertical, s, s);
     }
     ctx.globalAlpha = 1;
     // Animate the spine and twist each cross section independently.
@@ -99,9 +105,12 @@ function createSignal(canvas) {
         const p = angles[i];
         const radius = p.radius + p.cr * edge - p.sr * depth + drift;
         const elevation = p.height + (p.sr * edge + p.cr * depth) * .83 + p.curve * depth;
-        const z = tiltCos * radius * p.sy + tiltSin * elevation;
-        const projection = unit / (1.13 - .235 * z);
-        const x = radius * p.sx * projection;
+        // Orbit around the ring in 3D before the perspective divide.
+        const horizontalPos = radius * p.sx;
+        const forward = tiltCos * radius * p.sy + tiltSin * elevation;
+        const z = yawCos * forward - yawSin * horizontalPos;
+        const projection = unit / (1.13 - (.235 + .056 * force) * z);
+        const x = (yawCos * horizontalPos + yawSin * forward) * projection;
         const y = (tiltSin * radius * p.sy - tiltCos * elevation) * projection;
         let X = cx + x * ca - y * sa;
         let Y = cy + x * sa + y * ca;
@@ -110,9 +119,11 @@ function createSignal(canvas) {
           const dx = mouseX - X, dy = mouseY - Y;
           const influence = 1 - (dx * dx + dy * dy) * invReach;
           if (influence > 0) {
-            const pull = influence * influence * force * (.75 + .12 * z);
-            X += (dx - .48 * dy) * pull;
-            Y += (dy + .48 * dx) * pull;
+            // Twist the near side more than the far side. Fast sweeps draw out a wake.
+            const pull = influence * influence * force * (.78 + .16 * z);
+            const curl = .97 + .45 * speed;
+            X += (dx - curl * dy + .23 * vx) * pull;
+            Y += (dy + curl * dx + .23 * vy) * pull;
           }
         }
         points[i * 2] = X;

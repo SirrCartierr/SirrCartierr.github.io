@@ -22,7 +22,7 @@ I study Computer Science at Universiti Sains Malaysia, specialising in Software 
 
 ## About this site
 
-The editorial design takes inspiration from [Luna Black](https://lunablack.co.za/). The opening animation draws a ring of moving light trails in JavaScript on a 15-second loop. Move the pointer to bend the strands, or select the AA monogram to jump to my introduction. Five original vector covers illustrate the projects. The portrait is my own photograph. As you scroll, the project covers expand on desktop and stack on smaller screens. Choose **Menu → Pause motion** for a static view. The site also respects the device’s reduced motion setting.
+The editorial design takes inspiration from [Luna Black](https://lunablack.co.za/). The opening animation draws a ring of moving light trails in JavaScript on a 15-second loop. Moving the pointer tilts the AA monogram and changes the viewing angle of the light trails. Quick sweeps pull the strands into a curl. Select the monogram to jump to my introduction. Each project has an animated vector cover, from Scarrlett’s spinning record to DuitSense’s spending forecast. The portrait is my own photograph. As you scroll, the project covers expand on desktop and stack on smaller screens. Choose **Menu → Pause motion** for a static view. The site also respects the device’s reduced motion setting.
 
 The portfolio uses plain HTML, CSS and JavaScript. The artwork, monogram and fonts are self-hosted in `assets/`. Cormorant Garamond and Tenor Sans are distributed under the [SIL Open Font License](assets/cormorant-license.txt) with [Tenor Sans licence details](assets/tenor-license.txt).
 

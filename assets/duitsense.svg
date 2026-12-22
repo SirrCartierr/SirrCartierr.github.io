@@ -1,8 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+<svg id="play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
   <title>DuitSense</title>
+  <style>
+    @keyframes forecast { to { stroke-dashoffset: -46 } }
+    @keyframes beacon {
+      0% { transform: scale(.68); opacity: .43 }
+      90%, 100% { transform: scale(1.95); opacity: 0 }
+    }
+    @keyframes measure {
+      0% { transform: translate(-4px,499px); opacity: 0 }
+      5% { opacity: 1 }
+      18% { transform: translate(80px,433px) }
+      28% { transform: translate(130px,458px) }
+      51% { transform: translate(208px,332px) }
+      59% { transform: translate(247px,354px) }
+      65% { transform: translate(277px,340px) }
+      75% { transform: translate(325px,371px); opacity: 1 }
+      94%, 100% { transform: translate(390px,281px); opacity: 0 }
+    }
+    :target .estimate { animation: forecast 1.65s linear infinite }
+    :target .ping { animation: beacon 2.35s ease-out infinite; transform-origin: 390px 281px }
+    :target .point { animation: measure 4.7s linear infinite }
+  </style>
   <desc>Spending lines lead into a dotted forecast across a fine grid.</desc>
   <rect width="640" height="800" fill="#e4dac9"/>
   <defs>
+    <clipPath id="plot"><rect width="640" height="560"/></clipPath>
     <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
       <path d="M0 56V0H56" fill="none" stroke="#9e978c" stroke-width="1.4"/>
       <circle r="2.8" fill="#938b7f"/>
@@ -22,9 +44,15 @@
   <path d="M-4 499L80 433 130 458 208 332 247 354 277 340 325 371 390 281V560H0Z" fill="url(#fade)"/>
   <path d="M390 281L441 292 472 222 525 246 560 180 644 151V560H390Z" fill="url(#hatched)" opacity=".5"/>
   <path d="M-4 499L80 433 130 458 208 332 247 354 277 340 325 371 390 281" fill="none" stroke="#211c1b" stroke-width="8" stroke-linejoin="round"/>
-  <path d="M390 281L441 292 472 222 525 246 560 180 644 151" fill="none" stroke="#b1201a" stroke-width="8" stroke-dasharray="13 10" stroke-linejoin="round"/>
+  <path class="estimate" d="M390 281L441 292 472 222 525 246 560 180 644 151" fill="none" stroke="#b1201a" stroke-width="8" stroke-dasharray="13 10" stroke-linejoin="round"/>
   <path d="M390 193V545" stroke="#251a19" stroke-width="2.3" stroke-dasharray="6 7"/>
-  <circle cx="390" cy="281" r="27" fill="#a82016" opacity=".19"/>
+  <g clip-path="url(#plot)">
+    <g class="point" opacity="0">
+      <path d="M0 0V500" stroke="#721913" stroke-width="3" stroke-dasharray="4 6" opacity=".6"/>
+      <circle r="10" fill="#231913" stroke="#f6ebd8" stroke-width="4"/>
+    </g>
+  </g>
+  <circle class="ping" cx="390" cy="281" r="27" fill="#a82016" opacity=".19"/>
   <circle cx="390" cy="281" r="14" fill="#b41e13" stroke="#f4ecde" stroke-width="5"/>
   <path d="M501 664l31-32 17 15 42-44m-36 2h36v34" stroke="#ad2018" stroke-width="8" fill="none"/>
   <g fill="#171514" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">

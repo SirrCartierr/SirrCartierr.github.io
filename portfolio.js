@@ -31,7 +31,9 @@
   const period = 15000;
   const hero = one("#top");
   const mark = one(".hero-mark");
-  const field = {x: .5, y: .5, strength: 0};
+  const bevel = one(".bevel", mark);
+  const glint = one("#glint");
+  const field = {x: .5, y: .5, orbitX: .5, orbitY: .5, strength: 0};
   let pointer = null;
 
   // Keep only the latest coordinates. The frame loop handles interpolation.
@@ -51,21 +53,32 @@
   hero.addEventListener("pointercancel", release);
   window.addEventListener("blur", release);
 
+  let lastReflection = "";
   function steer(dt) {
     if (!pointer && field.strength === 0) return;
     if (pointer) {
       const box = canvas.getBoundingClientRect();
-      const easeIn = field.strength < .01 ? 1 : 1 - Math.exp(-dt / 90);
+      const easeIn = field.strength < .01 ? 1 : 1 - Math.exp(-dt / 50);
       field.x += (clamp((pointer.x - box.left) / box.width) - field.x) * easeIn;
       field.y += (clamp((pointer.y - box.top) / box.height) - field.y) * easeIn;
     }
+    // Light follows the pointer directly. The camera and metal reflections catch up later.
+    const settle = field.strength < .01 ? 1 : 1 - Math.exp(-dt / 165);
+    field.orbitX += (field.x - field.orbitX) * settle;
+    field.orbitY += (field.y - field.orbitY) * settle;
     const target = pointer ? 1 : 0;
-    field.strength += (target - field.strength) * (1 - Math.exp(-dt / (pointer ? 150 : 300)));
+    field.strength += (target - field.strength) * (1 - Math.exp(-dt / (pointer ? 115 : 310)));
     if (!pointer && field.strength < .002) field.strength = 0;
-    const pitch = (.5 - field.y) * 18 * field.strength;
-    const yaw = (field.x - .5) * 26 * field.strength;
-    mark.style.transform = "perspective(300px) rotateX(" + pitch.toFixed(2) +
-      "deg) rotateY(" + yaw.toFixed(2) + "deg)";
+    const x = (field.orbitX - .5) * 2 * field.strength;
+    const y = (field.orbitY - .5) * 2 * field.strength;
+    const reflection = x.toFixed(3) + "," + y.toFixed(3);
+    if (reflection === lastReflection && field.strength > 0) return;
+    lastReflection = reflection;
+    mark.style.transform = "perspective(420px) rotateX(" + (-16*y).toFixed(2) +
+      "deg) rotateY(" + (21*x).toFixed(2) + "deg)";
+    bevel.setAttribute("x", (-2.5*x).toFixed(2));
+    bevel.setAttribute("y", (3.3 - 1.9*y).toFixed(2));
+    glint.setAttribute("gradientTransform", "translate(" + (112*x - 32*y).toFixed(1) + " 0)");
   }
 
 
@@ -97,6 +110,12 @@
       animationFrame = requestAnimationFrame(renderSignal);
     } else if (!run && animationFrame) {
       release();
+      field.strength = 0;
+      lastReflection = "";
+      mark.style.removeProperty("transform");
+      bevel.setAttribute("x", "0");
+      bevel.setAttribute("y", "3.3");
+      glint.removeAttribute("gradientTransform");
       cancelAnimationFrame(animationFrame);
       animationFrame = 0;
       previous = null;

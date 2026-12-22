@@ -13,27 +13,45 @@
   <meta property="og:image" content="https://sirrcartierr.github.io/assets/signal.webp">
   <meta property="og:image:alt" content="A swirl of red light trails and travelling signals on black.">
   <link rel="canonical" href="https://sirrcartierr.github.io/">
-  <link rel="icon" href="assets/mark.svg?v=orbit1" type="image/svg+xml">
+  <link rel="icon" href="assets/mark.svg?v=fold3" type="image/svg+xml">
   <link rel="preload" href="assets/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/tenor-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/signal.webp" as="image" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="preload" href="assets/signal-tall.webp" as="image" media="(max-aspect-ratio: 999/1000)" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=orbit1">
-  <script src="signal.js?v=orbit1" defer></script>
-  <script src="portfolio.js?v=orbit1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=fold3">
+  <script src="signal.js?v=fold3" defer></script>
+  <script src="portfolio.js?v=fold3" defer></script>
 </head>
 <body>
   <a class="skip" href="#overview">Skip to introduction</a>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="monogram" viewBox="0 0 144 72">
-      <path d="M0 70 40 2H56L72.5 31 63.5 46.5 48 19 37 38H49L57 52H29L18 70ZM57 70 97 2H113L144 70H126L104 20 93 39H106L112 52H85L75 70Z"/>
+    <symbol id="monogram" viewBox="0 0 148 72">
+      <path d="M0 72 41 4Q46 -4 51 4L69 34 61 47 46 22 33 44H46L53 56H26L16 72ZM53 72 97 4Q102 -4 107 4L148 72H132L122 56H97L90 44H115L102 22 81 56Q71 72 53 72Z"/>
+      <path fill="var(--inlay, currentColor)" d="M78 63 86 50 99 72H83Z"/>
     </symbol>
-    <linearGradient id="alloy" x1="0" y1="0" x2=".23" y2="1">
-      <stop stop-color="#fff9ef"/>
-      <stop offset=".43" stop-color="#e0d6d1"/>
-      <stop offset=".55" stop-color="#b3a8a4"/>
-      <stop offset=".84" stop-color="#fff4e5"/>
-      <stop offset="1" stop-color="#d7ada0"/>
+    <linearGradient id="alloy" x1="0" y1="0" x2=".15" y2="1">
+      <stop stop-color="#fff6e4"/>
+      <stop offset=".29" stop-color="#c5b8b2"/>
+      <stop offset=".5" stop-color="#fffdf6"/>
+      <stop offset=".68" stop-color="#b5a19b"/>
+      <stop offset=".86" stop-color="#f9eadb"/>
+      <stop offset="1" stop-color="#cfb9ad"/>
+    </linearGradient>
+    <linearGradient id="reflected" x1="0" y1="0" x2=".13" y2="1">
+      <stop stop-color="#fff5e4"/>
+      <stop offset=".42" stop-color="#b09c98"/>
+      <stop offset=".76" stop-color="#796668"/>
+      <stop offset="1" stop-color="#fbc0ac"/>
+    </linearGradient>
+    <linearGradient id="ruby" x1=".1" y1="0" x2=".55" y2="1">
+      <stop stop-color="#ffba99"/>
+      <stop offset=".42" stop-color="#fa301c"/>
+      <stop offset="1" stop-color="#930807"/>
+    </linearGradient>
+    <linearGradient id="glint" gradientUnits="userSpaceOnUse" x1="27" y1="0" x2="89" y2="15">
+      <stop stop-color="#fffbef" stop-opacity="0"/>
+      <stop offset=".53" stop-color="#fffdf3" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#fffbef" stop-opacity="0"/>
     </linearGradient>
     <symbol id="stars" viewBox="0 0 62 18">
       <path fill="currentColor" d="M9 1Q11 7 17 9 11 11 9 17 7 11 1 9 7 7 9 1M31 1Q33 7 39 9 33 11 31 17 29 11 23 9 29 7 31 1M53 1Q55 7 61 9 55 11 53 17 51 11 45 9 51 7 53 1"/>
@@ -45,7 +63,7 @@
 
   <header class="masthead on-dark">
     <a class="brand" href="#top" aria-label="Ammar Syarif bin Azali, home">
-      <svg viewBox="0 0 144 72" aria-hidden="true"><use href="#monogram" fill="currentColor"/></svg>
+      <svg viewBox="0 0 148 72" aria-hidden="true"><use href="#monogram" fill="currentColor"/></svg>
       <span>Ammar<br>Syarif<br>bin Azali</span>
     </a>
     <button class="menu-trigger" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
@@ -82,7 +100,12 @@
       <div class="hero-line tiny">
         <p>Software Engineering<br>Student</p>
         <a href="#overview" aria-label="Scroll to introduction" class="entrance">
-          <svg viewBox="0 0 144 72" class="hero-mark" aria-hidden="true"><use href="#monogram" fill="url(#alloy)"/></svg>
+          <svg viewBox="0 0 148 72" class="hero-mark" aria-hidden="true">
+            <use class="bevel" href="#monogram" x="0" y="3.3" fill="currentColor" color="#592624"/>
+            <use href="#monogram" fill="url(#alloy)" style="--inlay:url(#ruby)"/>
+            <path d="M46 22 51 4 69 34 61 47Z M102 22 107 4 148 72 132 72Z" fill="url(#reflected)"/>
+            <use href="#monogram" fill="url(#glint)" style="--inlay:none"/>
+          </svg>
           <span aria-hidden="true">↓</span>
         </a>
         <p>Shah Alam<br>Selangor, Malaysia</p>
@@ -94,7 +117,7 @@
 
     <section class="statement" id="overview" aria-labelledby="about-title">
       <h2 class="display reveal" id="about-title"><span>I’m Ammar Syarif bin Azali.</span> I study Computer Science at Universiti Sains Malaysia, specialising in Software Engineering.</h2>
-      <p class="intro-note reveal">I’m developing ThreadGuard, a Chrome extension that learns from feedback to sort email. I’ve also supervised site work and led a 15-person team on a public park project.</p>
+      <p class="intro-note reveal">I DESIGN PRODUCTS AFTER DOING THE RESEARCH, AND I USE AI TOOLS TO WORK FASTER WITHOUT LETTING THE QUALITY SLIP.</p>
       <a class="line-link reveal" href="#contact">Seeking an internship · 15 February – 1 August 2027 <span>↘</span></a>
     </section>
 
