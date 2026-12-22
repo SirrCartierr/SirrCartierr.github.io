@@ -28,7 +28,47 @@
   // Pause the light field when it is covered or out of view. Keep the phase on resume.
   const canvas = one(".signal canvas");
   const draw = typeof createSignal === "function" && createSignal(canvas);
-  const period = 18000;
+  const period = 15000;
+  const hero = one("#top");
+  const mark = one(".hero-mark");
+  const field = {x: .5, y: .5, strength: 0};
+  let pointer = null;
+
+  // Keep only the latest coordinates. The frame loop handles interpolation.
+  function follow(event) {
+    if (!motion || !event.isPrimary) return;
+    pointer = {x: event.clientX, y: event.clientY};
+  }
+  function release() {
+    pointer = null;
+  }
+  hero.addEventListener("pointermove", follow, {passive: true});
+  hero.addEventListener("pointerdown", follow, {passive: true});
+  hero.addEventListener("pointerup", event => {
+    if (event.pointerType !== "mouse") release();
+  });
+  hero.addEventListener("pointerleave", release);
+  hero.addEventListener("pointercancel", release);
+  window.addEventListener("blur", release);
+
+  function steer(dt) {
+    if (!pointer && field.strength === 0) return;
+    if (pointer) {
+      const box = canvas.getBoundingClientRect();
+      const easeIn = field.strength < .01 ? 1 : 1 - Math.exp(-dt / 90);
+      field.x += (clamp((pointer.x - box.left) / box.width) - field.x) * easeIn;
+      field.y += (clamp((pointer.y - box.top) / box.height) - field.y) * easeIn;
+    }
+    const target = pointer ? 1 : 0;
+    field.strength += (target - field.strength) * (1 - Math.exp(-dt / (pointer ? 150 : 300)));
+    if (!pointer && field.strength < .002) field.strength = 0;
+    const pitch = (.5 - field.y) * 18 * field.strength;
+    const yaw = (field.x - .5) * 26 * field.strength;
+    mark.style.transform = "perspective(300px) rotateX(" + pitch.toFixed(2) +
+      "deg) rotateY(" + yaw.toFixed(2) + "deg)";
+  }
+
+
   let elapsed = 0;
   let previous = null;
   let animationFrame = 0;
@@ -44,9 +84,11 @@
       canvas.height = Math.max(1, Math.round(h * scale));
       resizePending = false;
     }
-    if (previous !== null) elapsed = (elapsed + Math.min(now - previous, 90)) % period;
+    const dt = previous === null ? 0 : Math.min(now - previous, 90);
+    elapsed = (elapsed + dt) % period;
+    steer(dt);
     previous = now;
-    draw(elapsed / period);
+    draw(elapsed / period, field);
     canvas.classList.add("drawn");
   }
   function syncSignal() {
@@ -54,6 +96,7 @@
     if (draw && run && !animationFrame) {
       animationFrame = requestAnimationFrame(renderSignal);
     } else if (!run && animationFrame) {
+      release();
       cancelAnimationFrame(animationFrame);
       animationFrame = 0;
       previous = null;
@@ -63,7 +106,7 @@
     new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
       syncSignal();
-    }).observe(one("#top"));
+    }).observe(hero);
   }
   window.addEventListener("resize", () => {
     resizePending = true;

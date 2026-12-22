@@ -26,15 +26,25 @@ function createSignal(canvas) {
   });
   const points = new Float32Array(count * 2);
 
-  return function render(t) {
+  return function render(t, pointer) {
     const w = canvas.width, h = canvas.height;
     const portrait = w < h;
     const unit = min(w * (portrait ? .61 : .44), h * (portrait ? .45 : .82));
     const px = max(.78, min(w / 1150, h / 680));
     const k = tau * t;
-    const roll = (portrait ? -.94 : -.47) + .12 * sin(k);
+    const force = pointer?.strength || 0;
+    const mouseX = (pointer?.x ?? .5) * w;
+    const mouseY = (pointer?.y ?? .5) * h;
+    const horizontal = (2 * mouseX / w - 1) * force;
+    const vertical = (2 * mouseY / h - 1) * force;
+    const reach = min(w, h) * .30;
+    const invReach = 1 / (reach * reach);
+    const roll = (portrait ? -.94 : -.47) + .12 * sin(k) + .16 * horizontal;
+    const tilt = .505 + .17 * vertical;
+    const tiltCos = cos(tilt), tiltSin = sin(tilt);
     const ca = cos(roll), sa = sin(roll);
-    const cx = w * .5, cy = h * (portrait ? .5 : .465);
+    const cx = w * .5 + unit * horizontal * .083;
+    const cy = h * (portrait ? .5 : .465) + unit * vertical * .065;
     const ctx = surface;
     ctx.globalCompositeOperation = "source-over";
     const haze = ctx.createRadialGradient(cx, cy, unit * .18, cx, cy, unit * 1.55);
@@ -44,11 +54,21 @@ function createSignal(canvas) {
     ctx.fillStyle = haze;
     ctx.fillRect(0, 0, w, h);
     ctx.globalCompositeOperation = "lighter";
+    if (force > 0) {
+      const focus = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, reach);
+      focus.addColorStop(0, "#a41512");
+      focus.addColorStop(.28, "#50070a");
+      focus.addColorStop(1, "rgba(40,0,2,0)");
+      ctx.globalAlpha = .52 * force;
+      ctx.fillStyle = focus;
+      ctx.fillRect(mouseX - reach, mouseY - reach, 2 * reach, 2 * reach);
+    }
     ctx.fillStyle = "#d21617";
     for (const [x, y, r, offset] of dust) {
       const s = (.5 + r * r * 1.8) * px;
       ctx.globalAlpha = (.25 + .22 * cos(k * 2 + offset * tau)) * r;
-      ctx.fillRect(w * x + 14 * px * cos(k + offset * tau), y * h + 11 * px * sin(k + offset * tau), s, s);
+      ctx.fillRect(w * x + 14 * px * cos(k + offset * tau) + 21 * r * horizontal * px,
+        y * h + 11 * px * sin(k + offset * tau) + 21 * r * vertical * px, s, s);
     }
     ctx.globalAlpha = 1;
     // Animate the spine and twist each cross section independently.
@@ -79,12 +99,22 @@ function createSignal(canvas) {
         const p = angles[i];
         const radius = p.radius + p.cr * edge - p.sr * depth + drift;
         const elevation = p.height + (p.sr * edge + p.cr * depth) * .83 + p.curve * depth;
-        const z = .875 * radius * p.sy + .484 * elevation;
+        const z = tiltCos * radius * p.sy + tiltSin * elevation;
         const projection = unit / (1.13 - .235 * z);
         const x = radius * p.sx * projection;
-        const y = (.484 * radius * p.sy - .875 * elevation) * projection;
-        const X = cx + x * ca - y * sa;
-        const Y = cy + x * sa + y * ca;
+        const y = (tiltSin * radius * p.sy - tiltCos * elevation) * projection;
+        let X = cx + x * ca - y * sa;
+        let Y = cy + x * sa + y * ca;
+        // Bend the nearby strands and their travelling lights as a single surface.
+        if (force > 0) {
+          const dx = mouseX - X, dy = mouseY - Y;
+          const influence = 1 - (dx * dx + dy * dy) * invReach;
+          if (influence > 0) {
+            const pull = influence * influence * force * (.75 + .12 * z);
+            X += (dx - .48 * dy) * pull;
+            Y += (dy + .48 * dx) * pull;
+          }
+        }
         points[i * 2] = X;
         points[i * 2 + 1] = Y;
         ctx.lineTo(X,Y);

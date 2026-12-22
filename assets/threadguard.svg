@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+  <title>ThreadGuard</title>
+  <desc>A cream envelope sealed with the ThreadGuard spider over a network of fine threads.</desc>
+  <defs>
+    <clipPath id="panel"><path d="M0 0H640V554H0Z"/></clipPath>
+    <radialGradient id="ink">
+      <stop stop-color="#a21b16"/><stop offset="1" stop-color="#340808"/>
+    </radialGradient>
+    <path id="web" d="M0 -190Q30 -150 95 -165Q110 -110 165 -95Q150 -35 190 0Q150 35 165 95Q110 110 95 165Q30 150 0 190Q-30 150 -95 165Q-110 110 -165 95Q-150 35 -190 0Q-150 -35 -165 -95Q-110 -110 -95 -165Q-30 -150 0 -190Z"/>
+    <path id="legs" d="M-7 -12 -36 -33 -40 -57 -65 -78 -51 -50 -48 -25 -10 -3M-7 1 -60 -17 -78 -49 -66 -8 -12 9M-6 8 -56 10 -76 49 -49 21 -6 16M-6 12 -48 33 -53 59 -73 78 -34 56 -28 39 0 17"/>
+  </defs>
+  <rect width="640" height="800" fill="#141315"/>
+  <g clip-path="url(#panel)">
+    <rect width="640" height="570" fill="url(#ink)"/>
+    <g transform="translate(320 309) rotate(-12)" fill="none" stroke="#f27660" stroke-width="1.8" opacity=".62">
+      <path d="M0 -600V600M-600 0H600M-520 -300 520 300M-520 300 520 -300M-300 520 300 -520M-300 -520 300 520"/>
+      <use href="#web"/><use href="#web" transform="scale(1.24)"/><use href="#web" transform="scale(1.55)"/><use href="#web" transform="scale(1.93)"/><use href="#web" transform="scale(2.38)"/>
+    </g>
+    <g transform="translate(320 302) rotate(-10)">
+      <rect x="-208" y="-130" width="426" height="298" rx="17" fill="#260809" opacity=".85"/>
+      <rect x="-213" y="-145" width="426" height="290" rx="16" fill="#dfd4c2" stroke="#161416" stroke-width="5"/>
+      <path d="M-211 130 -30 -11Q0 -34 30 -11L211 130Q209 145 196 145H-196Q-211 145 -211 130Z" fill="#f0e4cd" stroke="#161416" stroke-width="5"/>
+      <path d="M-210 -132 -28 15Q0 36 28 15L210 -132Q209 -145 195 -145H-195Q-209 -145 -210 -132Z" fill="#fff4de" stroke="#161416" stroke-width="5"/>
+      <circle r="91" cy="10" fill="#171517" stroke="#f0e4cd" stroke-width="5"/>
+      <g transform="translate(0 10) scale(.77)" fill="#e73126">
+        <use href="#legs"/><use href="#legs" transform="scale(-1 1)"/>
+        <path fill-rule="evenodd" d="M0 -65 20 -28 8 0 17 17 0 65 -17 17 -8 0 -20 -28ZM0 -45 -7 -28 0 -11 7 -28ZM0 15 -5 21 0 36 5 21Z"/>
+      </g>
+    </g>
+  </g>
+  <g fill="#f4ecde" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+    <text x="42" y="670" font-weight="700" font-size="75" letter-spacing="-3.5">ThreadGuard</text>
+    <path d="M46 700H594" stroke="#f4ecde" stroke-width="2"/>
+    <g font-size="19" font-weight="600" letter-spacing="2.3">
+      <text x="46" y="749">EMAIL PROTECTION</text>
+      <text x="594" y="749" text-anchor="end">CHROME</text>
+    </g>
+  </g>
+</svg>
